@@ -176,8 +176,8 @@ const flagMeshes=[];
 function flagAt(x,y,z,kind){flags.push([x,y,z,kind]);}
 function buildFlags(){
   for(const [x,y,z,kind] of flags){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,6,5),ironM);pole.position.set(x,y-3,z);scene.add(pole);
-    const g=new THREE.PlaneGeometry(4,2.6,10,4);g.translate(2,1.3,0);const m=new THREE.Mesh(g,kind==='guard'?guardClothMat:clothMat);m.position.set(x,y-2.6,z);m.rotation.y=-SUNDIR.x*.3+.8;scene.add(m);
-    m.material=m.material.clone();m.material.map=kind==='guard'?guardBannerTex:bannerTex;
+    const g=new THREE.PlaneGeometry(4,2.6,10,4);g.translate(2,1.3,0);const m=new THREE.Mesh(g,clothMat);m.position.set(x,y-2.6,z);m.rotation.y=-SUNDIR.x*.3+.8;scene.add(m);
+    m.material=m.material.clone();m.material.map=heraldTex[kind+'F']||heraldTex.cityF;
     flagMeshes.push({m,base:g.attributes.position.array.slice(),ph:x*.3});}}
 function updateFlags(t){for(const f of flagMeshes){const a=f.m.geometry.attributes.position;for(let i=0;i<a.count;i++){const u=f.base[i*3];a.array[i*3+2]=Math.sin(u*1.6-t*4+f.ph)*u*.18;a.array[i*3+1]=f.base[i*3+1]-u*u*.02;}a.needsUpdate=true;f.m.geometry.computeVertexNormals();}}
 // ---------- crows above the Drakschloss, braziers ----------

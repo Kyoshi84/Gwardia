@@ -97,8 +97,8 @@ const BUILD={
     hangBanner(XB.cloth,-12,13,10.2,2.6,7);hangBanner(XB.cloth,12,13,10.2,2.6,7);},
 
   barracks(L){const ck=LM(L,.4),w=ck.w,rf=ck.r;box(w,0,-4,0,30,18,14,T.ST_WIN,SC,{tv:4,solid:true,top:T.ST_PLAIN});crenel(w,0,14,0,30,14);
-    box(w,-15,-4,0,8,24,8,T.ST_PLAIN,SC,{tv:3,solid:true});crenel(w,-15,20,0,8.6,8.6);flags.push([toX(L[3])-15*Math.cos(.4),L[6]+30,toZ(L[4])+15*Math.sin(.4),'guard']);
-    hangBanner(XB.guardCloth,-4,12,7.1,2.4,6);hangBanner(XB.guardCloth,4,12,7.1,2.4,6);K.push(0,0,7.02,0);decal(w,0,0,0,4,5,T.GATE);K.pop();
+    box(w,-15,-4,0,8,24,8,T.ST_PLAIN,SC,{tv:3,solid:true});crenel(w,-15,20,0,8.6,8.6);flags.push([toX(L[3])-15*Math.cos(.4),L[6]+30,toZ(L[4])+15*Math.sin(.4),'black']);
+    hangBanner(XB.blackCloth,-4,12,7.1,2.4,6);hangBanner(XB.blackCloth,4,12,7.1,2.4,6);K.push(0,0,7.02,0);decal(w,0,0,0,4,5,T.GATE);K.pop();
     npcSpots.push(['guard',...lw(L,-3,9)],['guard',...lw(L,3,9)]);},
 
   prison(L){const ck=LM(L,.1),w=ck.w,rf=ck.r,C=[.7,.68,.66];

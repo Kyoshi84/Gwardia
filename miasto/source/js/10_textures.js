@@ -197,11 +197,21 @@ const ivyC=mkCanvas(256,256);(function(){const g=ivyC.getContext('2d'),r=rnd(31)
   g.fillStyle=`rgba(${48*k|0},${70*k|0},${34*k|0},.95)`;g.beginPath();g.ellipse(x,y,3+r()*6,2+r()*4,r()*3,0,7);g.fill();}
   g.strokeStyle='rgba(50,40,26,.8)';g.lineWidth=2;for(let i=0;i<10;i++){g.beginPath();let x=40+r()*176,y=256;g.moveTo(x,y);for(let k=0;k<8;k++){x+=(r()-.5)*30;y-=28;g.lineTo(x,y);}g.stroke();}})();
 const ivyTex=texFrom(ivyC,false);
-// Carroburg banner: red and black, with a silver tower
-function bannerCanvas(kind){const c=mkCanvas(128,256),g=c.getContext('2d');
-  if(kind==='guard'){for(let x=0;x<128;x+=32){g.fillStyle='#8f1f1a';g.fillRect(x,0,16,256);g.fillStyle='#171313';g.fillRect(x+16,0,16,256);}g.fillStyle='#8f1f1a';g.fillRect(16,60,96,100);}
-  else{g.fillStyle='#8a1f1a';g.fillRect(0,0,128,256);g.fillStyle='#161212';g.fillRect(0,0,128,26);}
-  g.fillStyle='#ddd6c8';g.fillRect(44,80,40,64);g.fillRect(38,72,52,10);for(let i=0;i<4;i++)g.fillRect(38+i*14,62,8,12);g.fillStyle='#161212';g.fillRect(58,118,12,26);
-  g.fillStyle='#b8953c';g.beginPath();g.moveTo(64,170);g.lineTo(76,186);g.lineTo(64,202);g.lineTo(52,186);g.fill();
-  g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(0,257);g.lineTo(32,226);g.lineTo(64,257);g.lineTo(96,226);g.lineTo(128,257);g.fill();return c;}
-const bannerTex=texFrom(bannerCanvas('city'),false), guardBannerTex=texFrom(bannerCanvas('guard'),false);
+// Heraldry of Carroburg: the winged skeleton (the arms from the Guard's own site) on red; on black for the Greatswords
+const herbImg=new Image();let herbReady=false;
+const HERALD={city:{bg:'#8c1d18',trim:'#161212'},guard:{bg:'#8c1d18',trim:'#161212',stripes:true},black:{bg:'#0d0b0b',trim:'#8c1d18'}};
+const heraldTex={};
+function paintHerald(kind,flag){const c=flag?heraldTex[kind+'F'].image:heraldTex[kind].image,g=c.getContext('2d'),w=c.width,h=c.height,H_=HERALD[kind];g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);
+  g.fillStyle=H_.bg;g.fillRect(0,0,w,h);
+  if(H_.stripes){const n=flag?10:6,sw=(flag?h:w)/n;for(let i=0;i<n;i++){g.fillStyle=i%2?'#171313':'#8c1d18';if(flag){g.fillRect(0,i*sw,w*.1,sw);g.fillRect(w*.9,i*sw,w*.1,sw);}else{g.fillRect(i*sw,0,sw,h*.06);g.fillRect(i*sw,h*.94,sw,h*.06);}}}
+  g.strokeStyle=H_.trim;g.lineWidth=flag?10:12;g.strokeRect(0,0,w,h);
+  g.strokeStyle='rgba(215,200,150,.7)';g.lineWidth=3;g.strokeRect(flag?14:16,flag?14:16,w-(flag?28:32),h-(flag?28:32));
+  const side=Math.min(w*.78,h*(flag?.78:.62));
+  if(herbReady){g.shadowColor=kind==='black'?'rgba(232,224,200,.9)':'rgba(20,12,10,.55)';g.shadowBlur=kind==='black'?10:6;g.drawImage(herbImg,(w-side)/2,flag?(h-side)/2:h*.17,side,side);g.shadowBlur=0;}
+  else{g.fillStyle='#e6dcc6';g.beginPath();g.arc(w/2,h*.4,side*.12,0,7);g.fill();}
+  if(!flag){g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(0,h+1);g.lineTo(w*.25,h*.9);g.lineTo(w*.5,h+1);g.lineTo(w*.75,h*.9);g.lineTo(w,h+1);g.fill();}
+  (flag?heraldTex[kind+'F']:heraldTex[kind]).needsUpdate=true;}
+for(const k in HERALD){heraldTex[k]=texFrom(mkCanvas(256,512),false);heraldTex[k+'F']=texFrom(mkCanvas(384,256),false);paintHerald(k,false);paintHerald(k,true);}
+herbImg.onload=()=>{herbReady=true;for(const k in HERALD){paintHerald(k,false);paintHerald(k,true);}};
+herbImg.src=IMG.herb;
+const bannerTex=heraldTex.city, guardBannerTex=heraldTex.guard, blackBannerTex=heraldTex.black;

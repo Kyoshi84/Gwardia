@@ -36,10 +36,10 @@ function hash12(x,y){let a=fr(x*.1031),b=fr(y*.1031),c=fr(x*.1031);const d=a*(b+
 function vnoise(x,y){const ix=Math.floor(x),iy=Math.floor(y);let fx=x-ix,fy=y-iy;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
   return lerp(lerp(hash12(ix,iy),hash12(ix+1,iy),fx),lerp(hash12(ix,iy+1),hash12(ix+1,iy+1),fx),fy);}
 function fbm(x,y){let v=0,a=.5;for(let i=0;i<5;i++){v+=a*vnoise(x,y);x=x*2.03+17.1;y=y*2.03+9.2;a*=.5;}return v;}
-const skyU={sunDir:{value:SUNDIR.clone()},time:{value:0},cover:{value:0.52},zen:{value:new THREE.Color(0x4f76a0)},hor:{value:new THREE.Color(0xc4bda8)},light:{value:1}};
+const skyU={moonDir:{value:new THREE.Vector3(0,1,0)},night:{value:0},sunDir:{value:SUNDIR.clone()},time:{value:0},cover:{value:0.52},zen:{value:new THREE.Color(0x4f76a0)},hor:{value:new THREE.Color(0xc4bda8)},light:{value:1}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(3000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:skyU,
   vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform vec3 sunDir,zen,hor;uniform float time,cover,light;varying vec3 vP;${NOISE_GLSL}
+  fragmentShader:`uniform vec3 sunDir,moonDir,zen,hor;uniform float time,cover,light,night;varying vec3 vP;${NOISE_GLSL}
   void main(){vec3 d=normalize(vP);float h=max(d.y,0.);
     vec3 col=mix(hor,zen,pow(h,.55));
     float sd=max(dot(d,sunDir),0.);
@@ -49,10 +49,19 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(3000,32,16),new THREE.ShaderMa
     float dens=smoothstep(cover-.2,cover+.22,n)*smoothstep(0.,.18,d.y);
     float lit=clamp(.55+(n-n2)*3.2,0.,1.);
     vec3 cl=mix(vec3(.36,.37,.40),vec3(.86,.84,.80),lit)*mix(.7,1.,light);
+    cl=mix(cl,mix(vec3(.05,.065,.11),vec3(.2,.24,.36),lit),night);
     cl+=vec3(1.,.9,.7)*pow(sd,10.)*.5*(1.-dens*.6);
     col=mix(col,cl,dens*.94);
     float disc=smoothstep(.9994,.9998,sd);
     col+=vec3(1.,.95,.85)*disc*(1.-dens)*1.6;
+    // night: stars, a cratered moon with a soft glow, clouds lit from behind
+    if(night>.01){vec3 sp=floor(d*260.);float hh=fract(sin(dot(sp,vec3(12.9898,78.233,37.719)))*43758.5453);
+      float st=step(.9972,hh)*smoothstep(.02,.3,d.y)*(.55+.45*sin(time*2.6+hh*90.));float st2=step(.9992,hh)*smoothstep(.02,.3,d.y);
+      col+=vec3(.85,.9,1.)*(st*.8+st2)*night*(1.-dens);
+      float md=max(dot(d,moonDir),0.);vec3 off=d-moonDir;float crat=fbm(off.xy*520.+off.zz*430.);
+      float mdisc=smoothstep(.99935,.99965,md);vec3 mc=mix(vec3(.62,.66,.74),vec3(.92,.93,.88),smoothstep(.25,.75,crat));
+      col+=mc*mdisc*night*(1.-dens*.9)*.78;col+=vec3(.45,.55,.85)*(pow(md,90.)*.55+pow(md,14.)*.1)*night*(1.-dens*.5);
+      col+=vec3(.5,.58,.8)*pow(md,40.)*dens*night*.25;}
     col=mix(col,hor,smoothstep(.12,0.,d.y)*.85);
     gl_FragColor=vec4(col,1.);}`}));
 sky.renderOrder=-10;sky.frustumCulled=false;scene.add(sky);

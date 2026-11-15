@@ -78,7 +78,7 @@ function decal(b,x,y,z,w,h,tile,col=WHITE){quad(b,[x-w/2,y,z],[x+w/2,y,z],[x+w/2
 // ---------- chunks ----------
 const CHK=96, chunks={};
 function chunkFor(px,py){const k=(px/CHK|0)+','+(py/CHK|0);return chunks[k]||(chunks[k]={w:new Bucket(),r:new Bucket()});}
-const XB={gold:new Bucket(),iron:new Bucket(),cloth:new Bucket(),ivy:new Bucket(),dark:new Bucket(),rust:new Bucket(),guardCloth:new Bucket()};
+const XB={gold:new Bucket(),iron:new Bucket(),cloth:new Bucket(),ivy:new Bucket(),dark:new Bucket(),rust:new Bucket(),guardCloth:new Bucket(),blackCloth:new Bucket()};
 
 // ---------- materials ----------
 function atlasPatch(mat,pad){
@@ -95,6 +95,7 @@ const ironMat=new THREE.MeshPhongMaterial({color:0x3a3a3c,specular:0x555555,shin
 const rustMat=new THREE.MeshLambertMaterial({color:0x5a3826,vertexColors:true});
 const clothMat=new THREE.MeshLambertMaterial({map:bannerTex,side:THREE.DoubleSide,alphaTest:.5,vertexColors:true});
 const guardClothMat=new THREE.MeshLambertMaterial({map:guardBannerTex,side:THREE.DoubleSide,alphaTest:.5,vertexColors:true});
+const blackClothMat=new THREE.MeshLambertMaterial({map:blackBannerTex,side:THREE.DoubleSide,alphaTest:.5,vertexColors:true});
 const ivyMat=new THREE.MeshLambertMaterial({map:ivyTex,side:THREE.DoubleSide,alphaTest:.45,vertexColors:true});ivyMat.userData.noInk=true;
 const darkMat=new THREE.MeshBasicMaterial({color:0x0a0908});
 function meshFrom(b,mat,cast=true){if(!b.P.length)return null;const g=new THREE.BufferGeometry();
@@ -103,5 +104,5 @@ function meshFrom(b,mat,cast=true){if(!b.P.length)return null;const g=new THREE.
   if(b.T.length)g.setAttribute('tile',new THREE.Float32BufferAttribute(b.T,4));g.computeBoundingSphere();
   const m=new THREE.Mesh(g,mat);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m;}
 function flushChunks(){for(const k in chunks){const c=chunks[k];meshFrom(c.w,wallMat);meshFrom(c.r,roofMat);}
-  meshFrom(XB.gold,goldMat);meshFrom(XB.iron,ironMat);meshFrom(XB.rust,rustMat);meshFrom(XB.cloth,clothMat,false);meshFrom(XB.guardCloth,guardClothMat,false);
+  meshFrom(XB.gold,goldMat);meshFrom(XB.iron,ironMat);meshFrom(XB.rust,rustMat);meshFrom(XB.cloth,clothMat,false);meshFrom(XB.guardCloth,guardClothMat,false);meshFrom(XB.blackCloth,blackClothMat,false);
   meshFrom(XB.ivy,ivyMat,false);meshFrom(XB.dark,darkMat,false);}

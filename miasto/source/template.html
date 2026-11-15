@@ -68,6 +68,9 @@ button.b.on{background:var(--blood);color:var(--parch)}
 #toast{left:50%;top:38%;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);font:clamp(22px,4vw,34px)/1.1 var(--f-display);color:var(--parch);background:var(--blood);border:3px solid var(--ink);
   box-shadow:4px 5px 0 var(--ink);padding:8px 18px;border-radius:14px;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+#ratBox{left:calc(12px + env(safe-area-inset-left,0px));top:calc(34px + env(safe-area-inset-top,0px));background:rgba(20,14,10,.55);border:2px solid var(--gold);border-radius:6px;padding:3px 9px;font:15px var(--f-display);color:var(--parch)}
+#ratBox b{color:var(--gold);font-size:18px}#ratBox small{opacity:.7;margin-left:6px;font:12px var(--f-body)}
+#stylePanel select{float:right;font:inherit;background:var(--parch);color:var(--ink);border:1px solid var(--ink)}
 #joy{left:0;bottom:0;width:50%;height:55%;pointer-events:auto;z-index:4;touch-action:none}
 #look{right:0;bottom:0;width:50%;height:70%;pointer-events:auto;z-index:4;touch-action:none}
 #knob{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid rgba(239,226,196,.6);background:rgba(20,14,10,.25);pointer-events:none;z-index:6;transform:translate(-50%,-50%)}
@@ -84,6 +87,7 @@ button.b.on{background:var(--blood);color:var(--parch)}
 <div id="toast" class="hud" role="status"></div>
 <div id="mini" class="hud" title="Otwórz plan miasta"><canvas id="miniC" width="300" height="300"></canvas></div>
 <div id="fps" class="hud"></div>
+<div id="ratBox" class="hud" hidden><span class="ico">🐀</span> Szczury: <b id="ratScore">0</b> <small id="hud-time"></small></div>
 <div id="bar" class="hud">
   <button class="b" id="mapBtn" type="button">Mapa</button>
   <button class="b" id="runBtn" type="button">Bieg</button>
@@ -91,13 +95,15 @@ button.b.on{background:var(--blood);color:var(--parch)}
   <button class="b" id="qBtn" type="button">Cienie</button>
   <button class="b" id="styleBtn" type="button">Styl</button>
   <button class="b" id="helpBtn" type="button">?</button>
-  <button class="b" id="siteBtn" type="button" onclick="location.href='/'">Strona Gwardii</button>
+  <button class="b" id="siteBtn" type="button" onclick="location.href='/'" hidden>Strona Gwardii</button>
 </div>
 <div id="stylePanel" class="hud" hidden>
   <h2>Styl grafiki</h2>
   <label>Grubość konturu <output id="sv_outline"></output><input id="st_outline" type="range" min="0" max="4" step="0.1"></label>
   <label>Intensywność tuszu <output id="sv_ink"></output><input id="st_ink" type="range" min="0" max="1" step="0.02"></label>
   <label>Stylizacja (cel-shading) <output id="sv_style"></output><input id="st_style" type="range" min="0" max="1" step="0.05"></label>
+  <label>Pora dnia <select id="st_tod"><option value="auto">Wg zegara</option><option value="day">Dzień</option><option value="dusk">Zmierzch</option><option value="night">Noc</option><option value="dawn">Świt</option></select></label>
+  <label><input type="checkbox" id="st_sound"> Dźwięk</label>
   <label>Jakość cieni <output id="sv_shadows"></output><input id="st_shadows" type="range" min="0" max="3" step="1"></label>
   <label>Gęstość dekoracji <output id="sv_decor"></output><input id="st_decor" type="range" min="0.3" max="1.5" step="0.05"></label>
   <div class="row"><button class="b" id="styleReset" type="button">Domyślne</button><button class="b go" id="styleReload" type="button" hidden>Przebuduj miasto</button></div>
@@ -121,6 +127,7 @@ button.b.on{background:var(--blood);color:var(--parch)}
   <button class="b go" id="goBtn" type="button">Wejdź do miasta</button>
 </div>
 
+<script>if(/(^|\.)szkarlatnagwardia\.pl$/.test(location.hostname))document.addEventListener('DOMContentLoaded',()=>{document.getElementById('siteBtn').hidden=false;});</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>/*DATA*/</script>
 <script>

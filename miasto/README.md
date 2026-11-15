@@ -65,6 +65,35 @@ Na telefonie: lewy kciuk – chód, prawy – rozglądanie.
   chwilę strząsa but (i komentuje).
 - **Damy do towarzystwa** stoją przy „Domu Uciech Zwinnej Elizy”, odwracają się do przechodnia i machają.
 
+## Noc i szczury (`source/js/68_night.js`)
+- **Pora dnia** – panel „Styl” → „Pora dnia”: wg zegara odwiedzającego (domyślnie), dzień, zmierzch, noc, świt;
+  można też podać w adresie, np. `index.html?tod=night`. Słońce i księżyc wędrują po niebie, niebo ma gwiazdy
+  i księżyc z kraterami, mgła i kolory przechodzą płynnie przez zmierzch.
+- **Światło z poświatą (bez setek świateł)** – oświetlenie to tylko słońce/księżyc i latarnia bohatera.
+  Rozświetlone szyby fasad świecą w shaderze, szkło latarń jest emisyjne, a każda latarnia i kosz z ogniem
+  dostaje jeden addytywny sprite z poświatą (1593 sprite’ów w jednym wywołaniu rysowania).
+- **Latarnia bohatera** – gwardzista niesie latarnię w lewej ręce; jedyne prawdziwe światło punktowe (0 w dzień,
+  żeby nie przekompilowywać materiałów).
+- **Szczury** – po zmroku do 9 szczurów biega po ulicach tylko w okolicy gracza (9–27 m) i znika, gdy gracz się
+  oddali. Wejście w szczura albo Spacja w zasięgu go rozpłaszcza: +1 pkt, zsyntezowany dźwięk (Web Audio),
+  komunikat. Punkty zapisują się w przeglądarce; dźwięk wyłącza się w panelu.
+
+## Wydajność
+Instancjowane rekwizyty są dzielone na kawałki mapy (240 m) i odcinane kamerą: ok. 1,3–1,7 mln trójkątów
+na klatkę (wcześniej 4,3–4,6 mln), 380–620 wywołań rysowania. Noc dokłada ok. jednego wywołania.
+
+## Herb, mieszkańcy i sekrety (`source/js/67_people.js`)
+- **Heraldyka** – banery i flagi nie mają już wieży, tylko herb Carroburga (skrzydlaty kościotrup z mieczem
+  i tarczą) z `source/herb.webp`, wczytywany do `window.CB_IMG.herb` przez `gen.py`. Kościotrup jest na
+  czerwonym tle (miasto, brama, fort Gwardii), a na budynku Kwater Gwardii Wielkich Mieczy – na czarnym.
+- **Mieszkańcy (statyczni, ok. 150)** – sprzedawcy za ladami straganów, klienci z koszykami i monetami
+  przed nimi, kupujący przy sklepach i cechach; przy „Carroburskim Kurierze” czytelnicy gazet; przy karczmach
+  goście z kuflami (część wznosi toast). Każda postać to ok. 40 brył scalonych per fragment mapy w jeden
+  mesh, więc koszt to garstka wywołań rysowania. Gęstość zależy od suwaka „Gęstość dekoracji”.
+- **Sekrety w lesie** – za miastem, w najgęstszych kępach drzew, ukryte za krzakami stoją: zwierzoczłek,
+  stado dzików, czarownica z kociołkiem i mag z gwiezdnym kijem. Podejście na ok. 6 m odkrywa ich (komunikat
+  „2/4”), postęp zapisuje się w przeglądarce (`localStorage`).
+
 ## Warstwa detali (`source/js/65_decor.js`)
 Rekwizyty i roślinność nie są rozsypywane losowo – każde miejsce przechodzi przez ten sam łańcuch decyzji:
 

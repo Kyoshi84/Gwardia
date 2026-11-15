@@ -45,6 +45,7 @@ function PM(key,opts,cull){const k=key+'|'+cull;if(_pm[k])return _pm[k];const oo
   const inj=`#include <project_vertex>\n#ifdef USE_INSTANCING\n{vec4 ipv=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);if(length(ipv.xyz)>${cull.toFixed(1)})gl_Position=vec4(0.,0.,-2.,1.);}\n#endif`;
   m.onBeforeCompile=new Function('sh',`sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>',${JSON.stringify(inj)});`);
   if(key==='grass'||key==='weed'||key==='net')m.userData.noInk=true;
+  m.userData.cullDist=cull;
   m.customProgramCacheKey=()=>'cull'+k;return _pm[k]=m;}
 const CU={big:420,mid:210,small:95,grass:70};
 const MT=c=>({wood:PM('wood',{map:woodT},c),crate:PM('crate',{map:crateT},c),iron:PM('iron',{color:0x2f2d2b},c),burlap:PM('burlap',{map:burlapT},c),wicker:PM('wicker',{map:wickerT,side:THREE.DoubleSide},c),
@@ -410,19 +411,30 @@ function buildDecor(){
   const reach0=reachMask();
   // markets and squares first (they own their space), then quays, crossings, walls, parks
   for(const f of lateDecor)f();
-  buildMarketDecor();buildQuayDecor();buildCoalYards();buildSignposts();buildGreens();buildFacadeDecor();buildParkDecor();buildWallLamps();buildLitter();
+  buildMarketDecor();buildQuayDecor();buildCoalYards();buildSignposts();buildGreens();buildFacadeDecor();buildParkDecor();buildWallLamps();buildLitter();buildPeople();buildSecrets();
   // global check: no street, yard or square may have been cut off from the rest of the town
   {const reach1=reachMask();let lost=0,area=0;for(let i=0;i<GW*GH;i++){if(reach0[i])area++;if(reach0[i]&&!reach1[i]&&grid[i]===0)lost++;}DSTATS.reachable=area;DSTATS.cutOff=lost;
    // pockets bigger than a nook: list them so they can be inspected
    const seen=new Uint8Array(GW*GH);DSTATS.pockets=[];for(let i=0;i<GW*GH;i++){if(seen[i]||!(reach0[i]&&!reach1[i]&&grid[i]===0))continue;let n=0;const st=[i];seen[i]=1;
      while(st.length){const k=st.pop();n++;for(const j of [k-1,k+1,k-GW,k+GW]){if(j>=0&&j<GW*GH&&!seen[j]&&reach0[j]&&!reach1[j]&&grid[j]===0){seen[j]=1;st.push(j);}}}
      if(n>3)DSTATS.pockets.push([(i%GW)/G|0,(i/GW|0)/G|0,n]);}}
-  // instanced meshes, one per part and type
-  const o=new THREE.Object3D(),col=new THREE.Color();
+  // instanced meshes: one per part, type and map chunk, so the camera can skip whole chunks (r128 culls instances only as one block)
+  const o=new THREE.Object3D(),col=new THREE.Color(),CHD=80;
   for(const name in PT){const T_=PT[name];if(!T_.list.length)continue;
-    for(const [geo,mat,tint] of T_.parts){const im=new THREE.InstancedMesh(geo,mat,T_.list.length);
-      T_.list.forEach((p,i)=>{o.position.set(p[0],p[1],p[2]);o.rotation.set(p[4],p[3],p[5],'YXZ');o.scale.set(p[6],p[7],p[8]);o.updateMatrix();im.setMatrixAt(i,o.matrix);
-        if(tint)col.copy(p[9]||WOOD[2]);else col.setRGB(1,1,1);im.setColorAt(i,col);});
-      im.instanceColor.needsUpdate=true;/* every part carries colours: materials are shared between parts */im.castShadow=T_.cast;im.receiveShadow=true;im.frustumCulled=false;scene.add(im);}}
-  window.__decor=DSTATS;window.__PT=PT;
+    const groups={};for(const p of T_.list){const k=((toPx(p[0])/CHD)|0)+','+((toPy(p[2])/CHD)|0);(groups[k]=groups[k]||[]).push(p);}
+    for(const k in groups){const L=groups[k];let cx=0,cz=0;for(const p of L){cx+=p[0];cz+=p[2];}cx/=L.length;cz/=L.length;let rr=0,ymax=0;for(const p of L){rr=Math.max(rr,Math.hypot(p[0]-cx,p[2]-cz));ymax=Math.max(ymax,p[1]);}
+      for(const [geo,mat,tint] of T_.parts){const im=new THREE.InstancedMesh(geo,mat,L.length);
+        L.forEach((p,i)=>{o.position.set(p[0],p[1],p[2]);o.rotation.set(p[4],p[3],p[5],'YXZ');o.scale.set(p[6],p[7],p[8]);o.updateMatrix();im.setMatrixAt(i,o.matrix);
+          if(tint)col.copy(p[9]||WOOD[2]);else col.setRGB(1,1,1);im.setColorAt(i,col);});
+        im.instanceColor.needsUpdate=true;im.castShadow=T_.cast;im.receiveShadow=true;im.frustumCulled=false;scene.add(im);
+        if(!geo.boundingSphere)geo.computeBoundingSphere();const gr=geo.boundingSphere.radius*Math.max(1,...L.map(p=>p[6]||1));
+        decorChunks.push({im,x:cx,y:ymax+2,z:cz,r:rr+gr+1,cull:mat.userData.cullDist||420});}}}
+  DSTATS.decorMeshes=decorChunks.length;
+  window.__decor=DSTATS;window.__PT=PT;flushPeople();
 }
+
+const decorChunks=[],_fr=new THREE.Frustum(),_fm=new THREE.Matrix4(),_sp=new THREE.Sphere();let _decorStamp='';
+function cullDecor(){camera.updateMatrixWorld();const e=camera.matrixWorld.elements,st=e[12].toFixed(0)+e[13].toFixed(0)+e[14].toFixed(0)+e[0].toFixed(2)+e[2].toFixed(2)+e[9].toFixed(2);if(st===_decorStamp)return;_decorStamp=st;
+  _fm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_fm);const cp=camera.position;let vis=0;
+  for(const c of decorChunks){const dx=c.x-cp.x,dz=c.z-cp.z,d=Math.hypot(dx,dz)-c.r;let v=d<c.cull;if(v){_sp.center.set(c.x,c.y,c.z);_sp.radius=c.r+4;v=_fr.intersectsSphere(_sp);}c.im.visible=v;if(v)vis++;}
+  DSTATS.decorVisible=vis;}

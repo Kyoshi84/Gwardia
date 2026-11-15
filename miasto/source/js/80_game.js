@@ -37,7 +37,7 @@ async function build(){
   for(const f of ferries)if(f.landA)f.mesh.position.set(toX(f.landA[0]),WATER_Y+.3,toZ(f.landA[1]));
   const s=nearestFree(470,288,40)||nearestFree(352,190,40);P.position.set(toX(s[0]),0,toZ(s[1]));P.position.y=groundH(P.position.x,P.position.z);
   buildLegend();
-  toonify();initPost();initStylePanel();
+  toonify();buildNight();initPost();initStylePanel();DN.mode=CFG.tod||'auto';DN.hour=DN.mode==='auto'?realHour():MODE_HOUR[DN.mode]||12;
   $('loading').hidden=true;setShadows(CFG.shadows>0);loop();
 }
 
@@ -74,14 +74,15 @@ function setShadows(on){setShadowQuality(on?lastShadowQ:0);qBtn.classList.toggle
 const STYLE_FIELDS=['outline','ink','style','shadows','decor'];
 function syncStylePanel(){for(const k of STYLE_FIELDS){const el=$('st_'+k);if(el){el.value=CFG[k];const o=$('sv_'+k);if(o)o.textContent=k==='shadows'?['wył.','niskie','średnie','wysokie'][CFG[k]|0]:(+CFG[k]).toFixed(k==='outline'?1:2);}}}
 function initStylePanel(){const builtDecor=CFG.decor;
+  {const tod=$('st_tod');tod.value=CFG.tod;tod.addEventListener('change',()=>setDayMode(tod.value));const snd=$('st_sound');snd.checked=CFG.sound!==0;snd.addEventListener('change',()=>{CFG.sound=snd.checked?1:0;saveCFG();if(snd.checked)ensureAudio();});}
   for(const k of STYLE_FIELDS){const el=$('st_'+k);if(!el)continue;el.addEventListener('input',()=>{const v=parseFloat(el.value);
     if(k==='shadows'){setShadowQuality(v|0);qBtn.classList.toggle('on',v>0);}else CFG[k]=v;
     if(k==='style')updateRamp();if(k==='decor')$('styleReload').hidden=Math.abs(v-builtDecor)<.01;
     syncStylePanel();saveCFG();});}
   $('styleBtn').onclick=()=>{$('stylePanel').hidden=!$('stylePanel').hidden;$('styleBtn').classList.toggle('on',!$('stylePanel').hidden);};
   $('styleReload').onclick=()=>location.reload();
-  $('styleReset').onclick=()=>{Object.assign(CFG,{outline:2,ink:.92,style:1,decor:builtDecor});setShadowQuality(touch?0:2);qBtn.classList.toggle('on',CFG.shadows>0);updateRamp();syncStylePanel();saveCFG();};
-  syncStylePanel();}
+  $('styleReset').onclick=()=>{Object.assign(CFG,{tod:'auto',sound:1,outline:2,ink:.92,style:1,decor:builtDecor});setShadowQuality(touch?0:2);qBtn.classList.toggle('on',CFG.shadows>0);updateRamp();syncStylePanel();saveCFG();};
+  syncStylePanel();$('st_tod').value=CFG.tod;}
 qBtn.onclick=()=>setShadows(!shadows);
 $('helpBtn').onclick=()=>{$('help').hidden=false;};
 $('goBtn').onclick=()=>{$('help').hidden=true;};
@@ -181,18 +182,18 @@ function loop(){
   // weather: clouds drift, the sun comes and goes
   skyU.time.value=t+40;lightT-=dt;if(lightT<=0){lightT=.25;sunVis=1-cloudAtSun(t+40)*.85;}
   const sv=skyU.light.value+(sunVis-skyU.light.value)*Math.min(1,dt*1.5);skyU.light.value=sv;
-  sun.intensity=.3+.52*sv;hemi.intensity=.64+.2*(1-sv);
-  sun.position.copy(p).addScaledVector(SUNDIR,300);sun.target.position.copy(p);
+  updateDayNight(dt,p,sv,t);updateRats(dt,p,t);if(DN.glowU){DN.glowU.time.value=t;DN.glowU.scale.value=innerHeight*.5*renderer.getPixelRatio();}
   if(smoke)smoke.pts.material.uniforms.light.value=sv;
   ferryBtn.hidden=!(nearFerry()&&!riding);
   waterU.time.value=t;waterU.light.value=sv;
   for(const s of ships){s.g.rotation.z=Math.sin(t*.7+s.ph)*.025;s.g.rotation.x=Math.sin(t*.5+s.ph)*.015;s.g.position.y=WATER_Y+Math.sin(t*.9+s.ph)*.08;}
-  updateSmoke(dt,p);updateFlags(t);updateCrows(t);updateNPCs(dt,p);updateLadies(dt,p,t);
+  updateSmoke(dt,p);updateFlags(t);updateCrows(t);updateNPCs(dt,p);updateLadies(dt,p,t);updateSecrets(p);
   updatePlace();drawMini();
+  cullDecor();
   renderFrame();
   fpsN++;fpsT+=rawDt;if(fpsT>1){$('fps').textContent=`${Math.round(fpsN/fpsT)} fps · ${Math.round(toPx(p.x))}, ${Math.round(toPy(p.z))}`;fpsT=fpsN=0;}
 }
-window.__cb={dung:()=>dungSpots,ladies:()=>ladies,frame:n=>{for(let i=0;i<(n||1);i++)loop();},player:P,guard:player,nearestFree,keys,blocked,cell,groundH,toPx,toPy,toX,toZ,travelTo,
+window.__cb={moon:()=>MOONDIR.clone(),dn:()=>DN,rats:()=>RATS,dung:()=>dungSpots,ladies:()=>ladies,frame:n=>{for(let i=0;i<(n||1);i++)loop();},player:P,guard:player,nearestFree,keys,blocked,cell,groundH,toPx,toPy,toX,toZ,travelTo,
   setYaw:v=>yaw=v,setPitch:v=>pitch=v,setDist:v=>{dist=v},view:()=>({yaw,pitch,dist}),renderer,scene,camera,houses:()=>houseList.length};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);resizePost();});
 build();

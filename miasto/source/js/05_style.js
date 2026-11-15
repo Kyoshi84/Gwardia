@@ -5,9 +5,9 @@
 //   style    0 = soft shading .. 1 = hard cel bands + stronger colour
 //   shadows  0 off, 1 low (1024), 2 medium (2048), 3 high (4096)
 //   decor    density of street decor (applies when the town is built: reload)
-const CFG=(()=>{const d={outline:2,ink:.92,style:1,shadows:touch?0:2,decor:1};
+const CFG=(()=>{const d={outline:2,ink:.92,style:1,shadows:touch?0:2,decor:1,tod:'auto',sound:1};
   try{Object.assign(d,JSON.parse(localStorage.getItem('carroburg.style')||'{}'));}catch(e){}
-  try{const q=new URLSearchParams(location.search);for(const k in d)if(q.has(k)&&isFinite(parseFloat(q.get(k))))d[k]=parseFloat(q.get(k));}catch(e){}
+  try{const q=new URLSearchParams(location.search);for(const k in d)if(q.has(k)){if(k==='tod')d[k]=q.get(k);else if(isFinite(parseFloat(q.get(k))))d[k]=parseFloat(q.get(k));}}catch(e){}
   return d;})();
 function saveCFG(){try{localStorage.setItem('carroburg.style',JSON.stringify(CFG));}catch(e){}}
 const INK='#1c1512';
