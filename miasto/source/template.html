@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0b09">
+<title>Carroburg 3D — spacer po mieście | Szkarłatna Gwardia z Carroburga</title>
+<meta name="description" content="Carroburg 3D — przeglądarkowy spacer po mieście Starego Świata. Zwiedzaj port, targi, katedrę i zamek Szkarłatnej Gwardii jako gwardzista.">
+<link rel="canonical" href="https://szkarlatnagwardia.pl/miasto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Szkarłatna Gwardia z Carroburga">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Carroburg 3D — spacer po mieście">
+<meta property="og:description" content="Przeglądarkowy spacer po Carroburgu jako gwardzista Szkarłatnej Gwardii.">
+<meta property="og:url" content="https://szkarlatnagwardia.pl/miasto/">
+<meta property="og:image" content="https://szkarlatnagwardia.pl/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+/* Layout: full-screen 3D canvas; parchment-and-ink HUD pinned to the corners like marginalia on a city plan */
+:root{
+  --ink:#2a1d14; --parch:#efe2c4; --parch-dim:rgba(239,226,196,.92); --blood:#9c2a1e; --gold:#c9a24a; --shade:rgba(20,14,10,.62);
+  --f-display:"IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --f-body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#1b140f;color:var(--parch);font-family:var(--f-body)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;pointer-events:none;z-index:5}
+#place{top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);text-align:center}
+#place .lbl{font:13px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 3px #000}
+#place .name{font:clamp(26px,5vw,40px)/1.1 var(--f-display);color:var(--parch);text-shadow:0 2px 6px #000;transition:opacity .6s}
+#mini{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));pointer-events:auto;cursor:pointer;
+  border:3px solid var(--parch);box-shadow:0 0 0 2px var(--ink),0 6px 18px rgba(0,0,0,.55);border-radius:50%;overflow:hidden;width:150px;height:150px;background:var(--parch)}
+#mini canvas{width:100%;height:100%;display:block}
+#bar{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}
+button.b{font:15px var(--f-display);background:var(--parch-dim);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:7px 12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.b.on{background:var(--blood);color:var(--parch)}
+#ferryBtn{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;font-size:18px;padding:10px 18px}
+#help{left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:var(--parch);color:var(--ink);border:2px solid var(--ink);
+  box-shadow:0 0 0 6px var(--parch),0 0 0 7px var(--ink),0 20px 50px rgba(0,0,0,.6);padding:22px 26px;max-width:min(440px,calc(100vw - 48px));border-radius:2px}
+#help h1{font:34px/1 var(--f-display);margin:0 0 4px;color:var(--blood);text-wrap:balance}
+#help .sub{font-size:14px;margin:0 0 14px;opacity:.8}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 16px;font-size:15px}
+#help dt{font-weight:700;white-space:nowrap}
+#help dd{margin:0}
+#help .go{font-size:20px;padding:9px 22px;background:var(--blood);color:var(--parch)}
+#bigmap{inset:0;background:rgba(20,14,10,.8);display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:8;flex-direction:column;gap:8px}
+#bigwrap{display:flex;gap:12px;align-items:stretch;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px)}
+#legend{list-style:none;margin:0;padding:8px 6px;overflow:auto;width:280px;background:var(--parch);color:var(--ink);border:3px solid var(--parch);box-shadow:0 10px 40px #000;font-size:13px}
+#legend button{all:unset;cursor:pointer;display:block;padding:2px 6px;border-radius:2px;line-height:1.25}
+#legend button:hover,#legend button:focus-visible{background:var(--blood);color:var(--parch)}
+@media (max-width:760px){#bigwrap{flex-direction:column}#legend{width:auto;max-height:28vh}}
+#bigmap canvas{min-width:0;max-width:100%;max-height:calc(100vh - 100px);object-fit:contain;border:3px solid var(--parch);box-shadow:0 10px 40px #000;cursor:crosshair}
+#bigmap p{margin:0;font-size:15px;color:var(--parch);text-align:center;padding-inline:16px}
+#stylePanel{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));pointer-events:auto;z-index:7;background:var(--parch);color:var(--ink);border:2px solid var(--ink);
+  box-shadow:0 0 0 4px var(--parch),0 0 0 5px var(--ink),0 10px 30px rgba(0,0,0,.5);padding:12px 14px;width:min(270px,calc(100vw - 48px));border-radius:2px;font-size:14px}
+#stylePanel h2{font:22px/1 var(--f-display);margin:0 0 8px;color:var(--blood)}
+#stylePanel label{display:block;margin:0 0 8px}
+#stylePanel output{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+#stylePanel input[type=range]{display:block;width:100%;margin:3px 0 0;accent-color:var(--blood)}
+#stylePanel .row{display:flex;gap:8px;flex-wrap:wrap}
+#stylePanel .go{background:var(--blood);color:var(--parch)}
+#toast{left:50%;top:38%;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);font:clamp(22px,4vw,34px)/1.1 var(--f-display);color:var(--parch);background:var(--blood);border:3px solid var(--ink);
+  box-shadow:4px 5px 0 var(--ink);padding:8px 18px;border-radius:14px;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+#joy{left:0;bottom:0;width:50%;height:55%;pointer-events:auto;z-index:4;touch-action:none}
+#look{right:0;bottom:0;width:50%;height:70%;pointer-events:auto;z-index:4;touch-action:none}
+#knob{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid rgba(239,226,196,.6);background:rgba(20,14,10,.25);pointer-events:none;z-index:6;transform:translate(-50%,-50%)}
+#knob i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(239,226,196,.75)}
+#loading{inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;font:30px var(--f-display);background:#1b140f;z-index:20}
+#loading small{font:15px var(--f-body);color:var(--gold);letter-spacing:.12em}
+#fps{left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));font:12px/1.3 var(--f-body);color:var(--parch);opacity:.75;text-shadow:0 1px 2px #000}
+@media (max-width:600px){#mini{width:104px;height:104px}#place .name{font-size:26px}}
+</style>
+
+<canvas id="c"></canvas>
+<div id="loading" class="hud">Carroburg<small id="loadingT">Wczytywanie…</small></div>
+<div id="place" class="hud"><div class="lbl" id="placeLbl">Dzielnica</div><div class="name" id="placeName">Carroburg</div></div>
+<div id="toast" class="hud" role="status"></div>
+<div id="mini" class="hud" title="Otwórz plan miasta"><canvas id="miniC" width="300" height="300"></canvas></div>
+<div id="fps" class="hud"></div>
+<div id="bar" class="hud">
+  <button class="b" id="mapBtn" type="button">Mapa</button>
+  <button class="b" id="runBtn" type="button">Bieg</button>
+  <button class="b" id="viewBtn" type="button">1. osoba</button>
+  <button class="b" id="qBtn" type="button">Cienie</button>
+  <button class="b" id="styleBtn" type="button">Styl</button>
+  <button class="b" id="helpBtn" type="button">?</button>
+  <button class="b" id="siteBtn" type="button" onclick="location.href='/'">Strona Gwardii</button>
+</div>
+<div id="stylePanel" class="hud" hidden>
+  <h2>Styl grafiki</h2>
+  <label>Grubość konturu <output id="sv_outline"></output><input id="st_outline" type="range" min="0" max="4" step="0.1"></label>
+  <label>Intensywność tuszu <output id="sv_ink"></output><input id="st_ink" type="range" min="0" max="1" step="0.02"></label>
+  <label>Stylizacja (cel-shading) <output id="sv_style"></output><input id="st_style" type="range" min="0" max="1" step="0.05"></label>
+  <label>Jakość cieni <output id="sv_shadows"></output><input id="st_shadows" type="range" min="0" max="3" step="1"></label>
+  <label>Gęstość dekoracji <output id="sv_decor"></output><input id="st_decor" type="range" min="0.3" max="1.5" step="0.05"></label>
+  <div class="row"><button class="b" id="styleReset" type="button">Domyślne</button><button class="b go" id="styleReload" type="button" hidden>Przebuduj miasto</button></div>
+</div>
+<button class="b" id="ferryBtn" type="button" hidden>Przeprawa promem (E)</button>
+<div id="joy" class="hud" hidden></div><div id="look" class="hud" hidden></div>
+<div id="knob" hidden><i id="knobI"></i></div>
+<div id="bigmap" class="hud" hidden><div id="bigwrap"><canvas id="bigC"></canvas><ul id="legend"></ul></div><p>Kliknij ulicę na planie albo miejsce z legendy, by się tam przenieść. M lub kliknięcie obok zamyka plan.</p></div>
+<div id="help" class="hud">
+  <h1>Carroburg</h1>
+  <p class="sub">Gwardzista Szkarłatnej Gwardii na ulicach Carroburga. Port nad Reikiem, kamienice dzielnic handlowych, a nad klifem ze smokiem – Górne Miasto z katedrą Sigmara i opuszczonym Drakschlossem.</p>
+  <dl>
+    <dt>WASD / strzałki</dt><dd>Chód</dd>
+    <dt>Shift</dt><dd>Bieg</dd>
+    <dt>Mysz (przeciągnij)</dt><dd>Rozglądanie · kółko: przybliżenie</dd>
+    <dt>V</dt><dd>Pierwsza / trzecia osoba</dd>
+    <dt>M</dt><dd>Plan miasta i legenda – kliknij, by się przenieść</dd>
+    <dt>E</dt><dd>Prom przez Reik</dd>
+    <dt>Telefon</dt><dd>Lewy kciuk – chód, prawy – rozglądanie</dd>
+  </dl>
+  <button class="b go" id="goBtn" type="button">Wejdź do miasta</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+/*CODE*/
+})();
+</script>
+</html>
