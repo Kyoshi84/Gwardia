@@ -134,5 +134,5 @@ function updateRats(dt,p,t){
     const reach=keys.Space?1.25:.62;if(r.state==='run'&&d<reach&&Math.abs(groundH(r.x,r.z)-p.y)<.8){r.state='dead';r.squash=0;ratScore++;try{localStorage.setItem('carroburg.rats',String(ratScore));}catch(e){}
       squishSound();$('ratScore').textContent=ratScore;ratPop(r);}}
   const rs=$('ratBox');if(rs)rs.hidden=!(DN.night>.35||ratScore>0&&DN.night>.05);}
-function ratPop(r){toast('Plask! +1 pkt ('+ratScore+')');}
+function ratPop(r){toast('Plask! +1 pkt ('+ratScore+')');if(typeof missionRatSquashed==='function')missionRatSquashed();}
 function buildNight(){buildGlows();buildHeroLantern();nightWindowPatch();$('ratScore').textContent=ratScore;}

@@ -596,6 +596,7 @@ with open('data.js', 'w') as f:
     f.write('window.CB_IMG={zone:"data:image/png;base64,%s",mask:"data:image/jpeg;base64,%s",tint:"data:image/jpeg;base64,%s",height:"data:image/png;base64,%s",mini:"data:image/jpeg;base64,%s"};\n'
             % (zone_b64, mask_b64, tint_b64, height_b64, mini_b64))
     f.write('window.CB_IMG.herb="data:image/webp;base64,%s";\n' % base64.b64encode(open('herb.webp', 'rb').read()).decode())
+    f.write('window.CB_IMG.poster="data:image/webp;base64,%s";\n' % base64.b64encode(open('poster-poszukiwani.webp', 'rb').read()).decode())
 print('houses', len(houses), 'trees', len(trees), 'props', {k: len(v) for k, v in props.items()}, 'piers', len(piers),
       'KB mask/height', len(mask_b64) // 1024, len(height_b64) // 1024)
 

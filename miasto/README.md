@@ -78,6 +78,25 @@ Na telefonie: lewy kciuk – chód, prawy – rozglądanie.
   oddali. Wejście w szczura albo Spacja w zasięgu go rozpłaszcza: +1 pkt, zsyntezowany dźwięk (Web Audio),
   komunikat. Punkty zapisują się w przeglądarce; dźwięk wyłącza się w panelu.
 
+## Misje dzienne i nocne (`source/js/69_missions.js`)
+- **Ogłoszenie** – po wejściu do miasta (przycisk „Wejdź do miasta”; w tej wersji nie ma jeszcze logowania, a hak
+  `CityMissions.onLogin()` czeka na prawdziwe) pojawia się okno ogłoszenia zależne od pory dnia: w dzień list gończy
+  „Poszukiwani! Gang Szkarłatni Chłopcy” (`source/poster-poszukiwani.webp`), w nocy „Plaga szczurów!”. Przycisk
+  „Przyjmij misję”; „Ogłoszenia” w pasku otwiera tablicę ponownie. Okno pojawia się raz na wejście, gracz stoi w miejscu.
+- **Misja dzienna** – trzech przestępców (wzór: zdjęcie gangu w kapturach i czerwonych maskach) pojawia się
+  tylko w dzień, w losowych miejscach 26–70 m od gracza, w pobliskich dzielnicach, poza zasięgiem wzroku, gdy się
+  da. Idą bocznymi ulicami, uciekają przed graczem (5,4 m/s: szybciej niż marsz, wolniej niż bieg), po 7 s ucieczki
+  się męczą. Schwytanie: podejście na 1,5 m. Oddalenie na ponad 140 m zdejmuje ich ze sceny, a po 2,5 s mogą
+  pojawić się znowu; każdy ma jeden stały „slot”, więc duplikatów być nie może. Po schwytaniu trzech – komunikat
+  gratulacyjny, żadnych nowych przestępców. W nocy znikają do świtu.
+- **Misja nocna** – korzysta z istniejącej gry w szczury: licznik „Plaga szczurów: x/10”, po osiągnięciu celu
+  komunikat gratulacyjny.
+- **Konfiguracja** – `MCFG` na górze pliku lub w adresie, np. `?ratGoal=5&despawn=100&catchDist=2`
+  (`crookCount`, `ratGoal`, `spawnMin`, `spawnMax`, `despawn`, `catchDist`, `fleeDist`, `respawnDelay`,
+  `crookSpeed`, `stamina`).
+- **Wydajność** – postacie istnieją tylko w pobliżu gracza i tylko w dzień; geometrie i materiały są wspólne
+  (`crookCache`), więc usunięcie postaci z sceny nic nie wycieka; po zakończeniu misji cache jest zwalniany.
+
 ## Wydajność
 Instancjowane rekwizyty są dzielone na kawałki mapy (240 m) i odcinane kamerą: ok. 1,3–1,7 mln trójkątów
 na klatkę (wcześniej 4,3–4,6 mln), 380–620 wywołań rysowania. Noc dokłada ok. jednego wywołania.

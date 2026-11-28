@@ -37,7 +37,7 @@ async function build(){
   for(const f of ferries)if(f.landA)f.mesh.position.set(toX(f.landA[0]),WATER_Y+.3,toZ(f.landA[1]));
   const s=nearestFree(470,288,40)||nearestFree(352,190,40);P.position.set(toX(s[0]),0,toZ(s[1]));P.position.y=groundH(P.position.x,P.position.z);
   buildLegend();
-  toonify();buildNight();initPost();initStylePanel();DN.mode=CFG.tod||'auto';DN.hour=DN.mode==='auto'?realHour():MODE_HOUR[DN.mode]||12;
+  toonify();buildNight();buildMissions();initPost();initStylePanel();DN.mode=CFG.tod||'auto';DN.hour=DN.mode==='auto'?realHour():MODE_HOUR[DN.mode]||12;
   $('loading').hidden=true;setShadows(CFG.shadows>0);loop();
 }
 
@@ -85,7 +85,7 @@ function initStylePanel(){const builtDecor=CFG.decor;
   syncStylePanel();$('st_tod').value=CFG.tod;}
 qBtn.onclick=()=>setShadows(!shadows);
 $('helpBtn').onclick=()=>{$('help').hidden=false;};
-$('goBtn').onclick=()=>{$('help').hidden=true;};
+$('goBtn').onclick=()=>{$('help').hidden=true;missionOnEnter();};   // no login exists yet: entering the city is the moment the notice appears
 $('mapBtn').onclick=toggleMap;$('mini').onclick=toggleMap;
 ferryBtn.onclick=tryFerry;
 
@@ -106,7 +106,7 @@ function buildLegend(){const ul=$('legend');ul.innerHTML='';for(const L of LANDM
   ul.addEventListener('click',e=>e.stopPropagation());}
 function drawMini(){const px=toPx(P.position.x),py=toPy(P.position.z);const z=60;
   mctx.save();mctx.fillStyle='#efe2c4';mctx.fillRect(0,0,300,300);mctx.translate(150,150);mctx.rotate(-yaw+Math.PI);
-  mctx.drawImage(mapImg,px-z,py-z,z*2,z*2,-150,-150,300,300);mctx.restore();
+  mctx.drawImage(mapImg,px-z,py-z,z*2,z*2,-150,-150,300,300);drawMiniCrooks(mctx,px,py);mctx.restore();
   mctx.fillStyle='#9c2a1e';mctx.strokeStyle='#fff';mctx.lineWidth=3;mctx.beginPath();mctx.moveTo(150,134);mctx.lineTo(161,162);mctx.lineTo(150,156);mctx.lineTo(139,162);mctx.closePath();mctx.fill();mctx.stroke();}
 
 // ---------- ferries ----------
@@ -137,6 +137,7 @@ function loop(){
   let fx=0,fz=0;
   if(keys.KeyW||keys.ArrowUp)fz+=1;if(keys.KeyS||keys.ArrowDown)fz-=1;if(keys.KeyA||keys.ArrowLeft)fx-=1;if(keys.KeyD||keys.ArrowRight)fx+=1;
   if(joy.id!==null){fx+=joy.x;fz-=joy.y;}
+  if(missionModal){fx=fz=0;}   // the notice window is open: stand still
   const mag=Math.min(1,Math.hypot(fx,fz));let speed=0;
   if(riding){
     riding.t+=dt/9;const k=Math.min(1,riding.t),e=k*k*(3-2*k);
@@ -182,7 +183,7 @@ function loop(){
   // weather: clouds drift, the sun comes and goes
   skyU.time.value=t+40;lightT-=dt;if(lightT<=0){lightT=.25;sunVis=1-cloudAtSun(t+40)*.85;}
   const sv=skyU.light.value+(sunVis-skyU.light.value)*Math.min(1,dt*1.5);skyU.light.value=sv;
-  updateDayNight(dt,p,sv,t);updateRats(dt,p,t);if(DN.glowU){DN.glowU.time.value=t;DN.glowU.scale.value=innerHeight*.5*renderer.getPixelRatio();}
+  updateDayNight(dt,p,sv,t);updateRats(dt,p,t);updateMissions(dt,p,t);if(DN.glowU){DN.glowU.time.value=t;DN.glowU.scale.value=innerHeight*.5*renderer.getPixelRatio();}
   if(smoke)smoke.pts.material.uniforms.light.value=sv;
   ferryBtn.hidden=!(nearFerry()&&!riding);
   waterU.time.value=t;waterU.light.value=sv;

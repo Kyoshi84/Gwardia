@@ -71,6 +71,18 @@ button.b.on{background:var(--blood);color:var(--parch)}
 #ratBox{left:calc(12px + env(safe-area-inset-left,0px));top:calc(34px + env(safe-area-inset-top,0px));background:rgba(20,14,10,.55);border:2px solid var(--gold);border-radius:6px;padding:3px 9px;font:15px var(--f-display);color:var(--parch)}
 #ratBox b{color:var(--gold);font-size:18px}#ratBox small{opacity:.7;margin-left:6px;font:12px var(--f-body)}
 #stylePanel select{float:right;font:inherit;background:var(--parch);color:var(--ink);border:1px solid var(--ink)}
+#missionBox{left:calc(12px + env(safe-area-inset-left,0px));top:calc(70px + env(safe-area-inset-top,0px));background:rgba(20,14,10,.62);border:2px solid var(--blood);border-radius:6px;padding:4px 10px;font:15px var(--f-display);color:var(--parch);max-width:min(300px,calc(100vw - 190px))}
+#missionBox b{color:var(--gold);font-size:18px}#missionBox small{display:block;font:12px var(--f-body);opacity:.75}#missionBox.done{border-color:var(--gold)}
+#noticeBtn.pulse{animation:pulse 1s ease-in-out infinite;background:var(--blood);color:var(--parch)}@keyframes pulse{50%{transform:scale(1.08)}}
+#notice{inset:0;z-index:12;pointer-events:auto;background:rgba(14,9,6,.72);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+#notice .card{background:var(--parch);color:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 6px var(--parch),0 0 0 7px var(--ink),0 24px 60px rgba(0,0,0,.7);border-radius:2px;padding:16px 20px 18px;width:min(620px,100%);max-height:calc(100vh - 24px);overflow:auto;text-align:center}
+#notice img{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain;background:#d9c49a;border:2px solid var(--ink);margin:0 0 12px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#notice h2{font:clamp(24px,4.6vw,34px)/1.1 var(--f-display);margin:2px 0 8px;color:var(--blood);text-wrap:balance}
+#notice p{font-size:16px;line-height:1.4;margin:0 0 14px}
+#notice .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#notice .go{font-size:19px;padding:9px 22px;background:var(--blood);color:var(--parch)}
+#notice .seal{font-size:64px;line-height:1;margin:6px 0}
+#notice .plague{font:clamp(44px,9vw,70px)/1 var(--f-display);margin:0 0 8px;color:var(--ink);background:repeating-linear-gradient(135deg,rgba(60,40,28,.12) 0 8px,transparent 8px 16px);border:2px solid var(--ink);padding:18px 8px}
+#notice .plague b{display:block;font-size:.8em;color:var(--blood);letter-spacing:.1em}
 #joy{left:0;bottom:0;width:50%;height:55%;pointer-events:auto;z-index:4;touch-action:none}
 #look{right:0;bottom:0;width:50%;height:70%;pointer-events:auto;z-index:4;touch-action:none}
 #knob{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid rgba(239,226,196,.6);background:rgba(20,14,10,.25);pointer-events:none;z-index:6;transform:translate(-50%,-50%)}
@@ -87,11 +99,17 @@ button.b.on{background:var(--blood);color:var(--parch)}
 <div id="toast" class="hud" role="status"></div>
 <div id="mini" class="hud" title="Otwórz plan miasta"><canvas id="miniC" width="300" height="300"></canvas></div>
 <div id="fps" class="hud"></div>
+<div id="missionBox" class="hud" hidden aria-live="polite"></div>
+<div id="notice" class="hud" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="card"><img id="noticeImg" hidden alt=""><div id="noticeArt"></div><h2 id="noticeTitle"></h2><p id="noticeText"></p>
+  <div class="row"><button class="b go" id="noticeOk" type="button">Przyjmij misję</button><button class="b" id="noticeLater" type="button">Później</button></div></div>
+</div>
 <div id="ratBox" class="hud" hidden><span class="ico">🐀</span> Szczury: <b id="ratScore">0</b> <small id="hud-time"></small></div>
 <div id="bar" class="hud">
   <button class="b" id="mapBtn" type="button">Mapa</button>
   <button class="b" id="runBtn" type="button">Bieg</button>
   <button class="b" id="viewBtn" type="button">1. osoba</button>
+  <button class="b" id="noticeBtn" type="button">Ogłoszenia</button>
   <button class="b" id="qBtn" type="button">Cienie</button>
   <button class="b" id="styleBtn" type="button">Styl</button>
   <button class="b" id="helpBtn" type="button">?</button>
