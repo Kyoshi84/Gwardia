@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borubar – Ostatni kurs | Szkarłatna Gwardia z Carroburga</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050605">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Full-screen 3D canvas. HUD is deliberately sparse: subtitles, a tiny crosshair and diegetic hints. Menus look like a waybill on dirty parchment. */
+:root{
+  --ink:#1d140d; --parch:#e6d6b4; --parch-dim:rgba(230,214,180,.9); --blood:#8a2418; --gold:#b8914a; --fog:#9fb0aa;
+  --f-display:"IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --f-text:"IM Fell English", Georgia, serif;
+  --f-body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#050605;color:var(--parch);font-family:var(--f-body)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:none}
+.hud{position:fixed;pointer-events:none;z-index:5}
+#dot{left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(230,214,180,.55);box-shadow:0 0 3px #000;transition:transform .15s,background .15s}
+#dot.on{transform:scale(2.2);background:rgba(240,200,120,.9)}
+#prompt{left:50%;top:calc(50% + 22px);transform:translateX(-50%);font:16px/1.2 var(--f-text);color:var(--parch);text-shadow:0 1px 3px #000,0 0 10px #000;white-space:nowrap;opacity:0;transition:opacity .2s}
+#prompt.on{opacity:.92}
+#prompt kbd{font:12px var(--f-body);border:1px solid rgba(230,214,180,.6);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:2px}
+#subs{left:50%;bottom:calc(9vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(860px,calc(100vw - 32px));text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.sub{font:clamp(17px,2.1vw,23px)/1.35 var(--f-text);color:#efe4cc;text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.95);background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 72%);padding:4px 26px;opacity:0;transition:opacity .35s;text-wrap:balance}
+.sub.on{opacity:1}
+.sub b{font:600 .72em/1 var(--f-display);letter-spacing:.14em;color:var(--gold);margin-right:.6em;font-weight:400}
+.sub.szef b{color:#c86a4a}
+.sub.voice{font-style:italic;color:#b9c9c2}
+.sub.voice b{color:#7f978f}
+.sub.thought{font-style:italic;opacity:.0}
+.sub.thought.on{opacity:.85}
+#hint{left:calc(18px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));font:15px/1.4 var(--f-body);color:var(--parch);opacity:0;transition:opacity .8s;text-shadow:0 1px 2px #000;max-width:360px}
+#hint.on{opacity:.8}
+#hint kbd{font:12px var(--f-body);border:1px solid rgba(230,214,180,.6);border-radius:3px;padding:0 4px}
+#title{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 2.4s}
+#title.on{opacity:1}
+#title h1{font:clamp(54px,11vw,140px)/.9 var(--f-display);margin:0;color:#d9c7a0;letter-spacing:.06em;text-shadow:0 4px 30px #000,0 0 2px #000}
+#title p{font:clamp(18px,2.4vw,28px)/1.2 var(--f-text);font-style:italic;margin:.5em 0 0;color:#a9b3a6;text-shadow:0 2px 12px #000}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;background:radial-gradient(ellipse at 50% 40%,rgba(10,14,12,.55),rgba(0,0,0,.92));padding:16px}
+.card{background:var(--parch);color:var(--ink);border:1px solid #6b5536;box-shadow:0 0 0 5px var(--parch),0 0 0 6px #6b5536,0 30px 80px rgba(0,0,0,.8);padding:26px 30px 22px;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:2px;
+  background-image:radial-gradient(ellipse at 20% 10%,rgba(120,80,30,.14),transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(90,50,20,.2),transparent 55%)}
+.card h1{font:clamp(40px,7vw,58px)/.95 var(--f-display);margin:0;color:var(--blood);letter-spacing:.03em}
+.card h2{font:22px/1.1 var(--f-display);margin:0 0 10px;color:var(--blood)}
+.card .tag{font:17px/1.3 var(--f-text);font-style:italic;margin:4px 0 16px;color:#4b3a28}
+.card p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;font-size:14px}
+.card dt{font-weight:700;white-space:nowrap}
+.card dd{margin:0}
+.row{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;flex-wrap:wrap}
+.row label{min-width:120px;font-weight:700}
+.row input[type=range]{flex:1;min-width:140px;accent-color:var(--blood)}
+.seg{display:flex;border:1px solid #6b5536;border-radius:3px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:4px 10px;font-size:14px}
+.seg button.on{background:var(--blood);color:var(--parch)}
+.seg button:focus-visible{outline:2px solid var(--gold)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.b{font:18px var(--f-display);background:var(--ink);color:var(--parch);border:0;border-radius:2px;padding:10px 20px;cursor:pointer}
+button.b.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button.b:hover{background:var(--blood)}
+button.b.alt:hover{color:var(--parch)}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.small{font-size:13px!important;opacity:.75}
+#deadP .card,#endP .card{text-align:center}
+#deadP h1{font-size:clamp(30px,5vw,44px)}
+#deadP .ep,#endP .ep{font:19px/1.4 var(--f-text);font-style:italic;margin:10px 0 6px}
+#loadT{font:14px var(--f-body);color:#6b5536;margin-top:8px;min-height:1.2em}
+/* ending: dark page, an old book's border, text rising slowly line by line (EB Garamond has all Polish letters) */
+#endP{background:radial-gradient(ellipse at 50% 35%,rgba(20,14,10,.94),#000 80%);opacity:0;transition:opacity 2.5s}
+#endP.on{opacity:1}
+#endP .book{position:relative;width:min(640px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:14px 36px 12px;color:#d9c9a6;text-align:center;
+  background:linear-gradient(180deg,#1d150e,#130d08);border:1px solid #6b5536;box-shadow:0 0 0 6px #120c07,0 0 0 7px #8a6c3e,0 0 0 12px #120c07,0 30px 90px #000,inset 0 0 60px rgba(0,0,0,.8);
+  font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+#endP .book::before,#endP .book::after{content:"❦";display:block;color:#8a6c3e;font-size:18px;line-height:1}
+#endP .book::before{margin-bottom:8px}#endP .book::after{margin-top:8px;transform:rotate(180deg)}
+#endP .rise{opacity:0;transform:translateY(8px);transition:opacity 1.6s ease,transform 1.6s ease}
+#endP .rise.in{opacity:1;transform:none}
+#endP .t1{font:600 clamp(18px,2.6vw,25px)/1.2 "EB Garamond",Georgia,serif;letter-spacing:.06em;margin:0;color:#c9a35a}
+#endP .t2{font:400 clamp(15px,2vw,18px)/1.2 "EB Garamond",Georgia,serif;letter-spacing:.35em;margin:6px 0 14px;color:#8f7a58}
+#endP .ep{font:400 clamp(15px,1.75vw,18px)/1.42 "EB Garamond",Georgia,serif;margin:0 0 7px;text-wrap:pretty}
+#endP .em{font-style:italic;color:#e8d9b6}
+#endP .thanks{font:600 18px/1.3 "EB Garamond",Georgia,serif;margin:12px 0 2px;color:#c9a35a}
+#endP .cred{font:400 14px/1.5 "EB Garamond",Georgia,serif;margin:0;color:#8f7a58;letter-spacing:.04em}
+#endP .btns{justify-content:center;margin-top:12px}
+#endP button.b{background:#2a1d12;color:#e6d6b4;border:1px solid #8a6c3e;font-family:"EB Garamond",Georgia,serif;font-size:18px}
+#endP button.b:hover{background:#6e1d14}
+#warn{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;color:#c9b38a;z-index:21;text-align:center;width:calc(100% - 32px)}
+#debug{right:8px;top:8px;font:11px/1.3 monospace;color:#9c9;white-space:pre;text-shadow:0 1px 1px #000}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="dot" class="hud" hidden></div>
+<div id="prompt" class="hud"></div>
+<div id="subs" class="hud"></div>
+<div id="hint" class="hud"></div>
+<div id="title" class="hud"><h1>BORUBAR</h1><p>Ostatni kurs do Carroburga</p></div>
+<div id="debug" class="hud" hidden></div>
+
+<div id="startP" class="panel">
+  <div class="card">
+    <h1>Borubar</h1>
+    <p class="tag">Ostatni kurs do Carroburga</p>
+    <p>Woźnica Borubar ma przewieźć towar przez las do Carroburga. Jest trzeźwy jak nigdy – czyli wcale. Byle tylko nie zasnąć po drodze.</p>
+    <dl>
+      <dt>Mysz</dt><dd>Rozglądanie się (zmieniaj punkt patrzenia – inaczej zaśniesz)</dd>
+      <dt>LPM / E</dt><dd>Interakcja, oglądanie rzeczy</dd>
+      <dt>WASD</dt><dd>Chodzenie (gdy zejdziesz z wozu)</dd>
+      <dt>F</dt><dd>Pochodnia: wyciągnij / schowaj</dd>
+      <dt>Spacja</dt><dd>Pominięcie kwestii w scenie</dd>
+      <dt>Esc</dt><dd>Pauza</dd>
+    </dl>
+    <div class="row"><label>Jakość grafiki</label><div class="seg" id="qSeg"><button data-q="0" type="button">Niska</button><button data-q="1" type="button">Średnia</button><button data-q="2" type="button">Wysoka</button></div></div>
+    <div class="row"><label for="sensR">Czułość myszy</label><input type="range" id="sensR" min="0.3" max="2.5" step="0.05"></div>
+    <div class="row"><label for="volR">Głośność</label><input type="range" id="volR" min="0" max="1" step="0.02"></div>
+    <div class="row"><label for="skipI">Pomiń intro</label><input type="checkbox" id="skipI"></div>
+    <p class="small">Najlepiej w słuchawkach, po zmroku i w ciemnym pokoju. Gra zawiera sceny grozy i wulgaryzmy.</p>
+    <div class="btns"><button class="b" id="goB" type="button">Wyrusz w drogę</button></div>
+    <div id="loadT" aria-live="polite"></div>
+  </div>
+</div>
+
+<div id="pauseP" class="panel" hidden>
+  <div class="card">
+    <h2>Postój</h2>
+    <p class="small" id="pauseWhere"></p>
+    <div class="row"><label for="sensR2">Czułość myszy</label><input type="range" id="sensR2" min="0.3" max="2.5" step="0.05"></div>
+    <div class="row"><label for="volR2">Głośność</label><input type="range" id="volR2" min="0" max="1" step="0.02"></div>
+    <div class="btns"><button class="b" id="resumeB" type="button">Jedziemy dalej</button><button class="b alt" id="retryB" type="button">Od ostatniego postoju</button><button class="b alt" id="menuB" type="button">Od początku</button></div>
+  </div>
+</div>
+
+<div id="deadP" class="panel" hidden>
+  <div class="card">
+    <h1>Borubar nie dojechał do Carroburga</h1>
+    <p class="ep" id="deadEp"></p>
+    <p class="small" id="deadTip"></p>
+    <div class="btns" style="justify-content:center"><button class="b" id="deadRetryB" type="button">Jeszcze raz</button><button class="b alt" id="deadMenuB" type="button">Od początku</button></div>
+  </div>
+</div>
+
+<div id="endP" class="panel" hidden>
+  <div class="book" role="dialog" aria-labelledby="endT">
+    <h1 class="t1 rise" id="endT">BORUBAR – OSTATNI KURS DO CARROBURGA</h1>
+    <p class="t2 rise">KONIEC PODRÓŻY</p>
+    <p class="ep rise">Borubar dotarł do Carroburga.</p>
+    <p class="ep rise">Towar został dostarczony, koń przeżył, a wóz, choć nieco poobijany, wciąż nadawał się do użytku.</p>
+    <p class="ep rise">Jednak od tamtej nocy Borubar już nigdy więcej nie wyruszył w podróż.</p>
+    <p class="ep rise">Od tej pory często można go było spotkać w karczmie „Tłusty Prosiak”, gdzie przesiadywał przy kuflu piwa, grając w karty i opowiadając o swojej ostatniej wyprawie.</p>
+    <p class="ep rise">Większość słuchaczy uważała, że była to kolejna historia pijanego woźnicy.</p>
+    <p class="ep rise">Borubar nigdy nie próbował ich przekonywać.</p>
+    <p class="ep rise em">Wiedział, co widział tamtej nocy.</p>
+    <p class="ep rise em">I wiedział, że coś wciąż czeka we mgle.</p>
+    <p class="thanks rise">Dziękujemy za grę!</p>
+    <p class="cred rise">Autor: UncleKyo</p>
+    <p class="cred rise">Technologie: ElevenLabs | Three.js</p>
+    <div class="btns rise"><button class="b" id="endB" type="button">Zagraj ponownie</button><button class="b" id="endMenuB" type="button">Powrót do menu głównego</button></div>
+  </div>
+</div>
+<div id="warn" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+/*CODE*/
+})();
+</script>
+</body>
+</html>

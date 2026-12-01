@@ -1,0 +1,186 @@
+plik;głos;tekst_v3;tekst_bez_tagów;uwagi;scena
+b_karczma_01.mp3;Borubar;[drunk] Ale szefie, ja wcale nie jestem pijany. To świat się trochę kiwa.;Ale szefie, ja wcale nie jestem pijany. To świat się trochę kiwa.;;Karczma (intro)
+b_karczma_02.mp3;Borubar;[drunk] Spokojnie. Mam oczy dookoła głowy.;Spokojnie. Mam oczy dookoła głowy.;;Karczma (intro)
+szef_karczma_01.mp3;Szef;[annoyed] Borubar! Ty chyba sobie jaja robisz! W takim stanie chcesz jechać do Karoburga?!;Borubar! Ty chyba sobie jaja robisz! W takim stanie chcesz jechać do Karoburga?!;;Karczma (intro)
+szef_karczma_02.mp3;Szef;[annoyed] Masz przewieźć ten towar przez las. Nie zgubić drogi, nie rozbić wozu i przede wszystkim nie zasnąć!;Masz przewieźć ten towar przez las. Nie zgubić drogi, nie rozbić wozu i przede wszystkim nie zasnąć!;;Karczma (intro)
+szef_karczma_03.mp3;Szef;[annoyed] To może przynajmniej jedne miej otwarte!;To może przynajmniej jedne miej otwarte!;;Karczma (intro)
+szef_karczma_04.mp3;Szef;[annoyed] Ech... Sigmarze, miej nas w opiece.;Ech... Sigmarze, miej nas w opiece.;;Karczma (intro)
+b_wyjazd_01.mp3;Borubar;[drunk] To jak ja mam dojechać?!;To jak ja mam dojechać?!;;Wyjazd ze składu
+b_wyjazd_02.mp3;Borubar;[drunk] Wio, koniku. Do Karoburga. Daleko nie jest. Chyba.;Wio, koniku. Do Karoburga. Daleko nie jest. Chyba.;;Wyjazd ze składu
+szef_wyjazd_01.mp3;Szef;[shouting] I NIE PIJ JUŻ PO DRODZE!;I NIE PIJ JUŻ PO DRODZE!;;Wyjazd ze składu
+b_koziol_01.mp3;Borubar;[drunk, mumbling] No, przynajmniej jeden z nas wie, dokąd jedzie.;No, przynajmniej jeden z nas wie, dokąd jedzie.;;Na koźle – oglądanie rzeczy
+b_koziol_02.mp3;Borubar;[drunk, mumbling] Dobry konik. Lepszy ode mnie. Nie pije.;Dobry konik. Lepszy ode mnie. Nie pije.;;Na koźle – oglądanie rzeczy
+b_koziol_03.mp3;Borubar;[drunk, mumbling] Jak ty się nazywasz? Nie pamiętam. Będziesz... Koń.;Jak ty się nazywasz? Nie pamiętam. Będziesz... Koń.;;Na koźle – oglądanie rzeczy
+b_koziol_04.mp3;Borubar;[drunk, mumbling] Ty też byś się napił, co? Nie? Abstynent jeden.;Ty też byś się napił, co? Nie? Abstynent jeden.;;Na koźle – oglądanie rzeczy
+b_koziol_05.mp3;Borubar;[drunk, mumbling] Prowadź, koniku. Ja tu tylko siedzę.;Prowadź, koniku. Ja tu tylko siedzę.;;Na koźle – oglądanie rzeczy
+b_koziol_06.mp3;Borubar;[drunk, mumbling] Uszy mu chodzą. Coś słyszy. Albo mnie.;Uszy mu chodzą. Coś słyszy. Albo mnie.;;Na koźle – oglądanie rzeczy
+b_koziol_07.mp3;Borubar;[drunk, mumbling] Trzymaj się, chłopie. Ja też nie wiem, co robię.;Trzymaj się, chłopie. Ja też nie wiem, co robię.;;Na koźle – oglądanie rzeczy
+b_koziol_08.mp3;Borubar;[drunk, mumbling] Lejce. Trzymam. Mniej więcej.;Lejce. Trzymam. Mniej więcej.;;Na koźle – oglądanie rzeczy
+b_koziol_09.mp3;Borubar;[drunk, mumbling] Jakby co, to ja prowadzę. Oficjalnie.;Jakby co, to ja prowadzę. Oficjalnie.;;Na koźle – oglądanie rzeczy
+b_koziol_10.mp3;Borubar;[drunk, mumbling] Ciągnę w lewo, jedzie prosto. Demokracja.;Ciągnę w lewo, jedzie prosto. Demokracja.;;Na koźle – oglądanie rzeczy
+b_koziol_11.mp3;Borubar;[drunk, mumbling] Koło się kręci. Dopóki się kręci, jest dobrze.;Koło się kręci. Dopóki się kręci, jest dobrze.;;Na koźle – oglądanie rzeczy
+b_koziol_12.mp3;Borubar;[drunk, mumbling] Skrzypi jak moje kolano.;Skrzypi jak moje kolano.;;Na koźle – oglądanie rzeczy
+b_koziol_13.mp3;Borubar;[drunk, mumbling] Szef mówił, żeby nie rozbić wozu. Koła całe. Na razie.;Szef mówił, żeby nie rozbić wozu. Koła całe. Na razie.;;Na koźle – oglądanie rzeczy
+b_koziol_14.mp3;Borubar;[drunk, mumbling] Buty. Lewy i prawy. Przynajmniej tyle się zgadza.;Buty. Lewy i prawy. Przynajmniej tyle się zgadza.;;Na koźle – oglądanie rzeczy
+b_koziol_15.mp3;Borubar;[drunk, mumbling] Dziura w podeszwie. Ale za to wentylacja.;Dziura w podeszwie. Ale za to wentylacja.;;Na koźle – oglądanie rzeczy
+b_koziol_16.mp3;Borubar;[drunk, mumbling] Te buty widziały więcej karczm niż kościołów.;Te buty widziały więcej karczm niż kościołów.;;Na koźle – oglądanie rzeczy
+b_koziol_17.mp3;Borubar;[drunk, mumbling] Jak zdejmę, to koń zemdleje. Lepiej nie.;Jak zdejmę, to koń zemdleje. Lepiej nie.;;Na koźle – oglądanie rzeczy
+b_koziol_18.mp3;Borubar;[drunk, mumbling] Bat. Nie używam. Koń i tak wie lepiej.;Bat. Nie używam. Koń i tak wie lepiej.;;Na koźle – oglądanie rzeczy
+b_koziol_19.mp3;Borubar;[drunk, mumbling] Mógłbym strzelić z bata. Ale po co psuć koniowi humor.;Mógłbym strzelić z bata. Ale po co psuć koniowi humor.;;Na koźle – oglądanie rzeczy
+b_koziol_20.mp3;Borubar;[drunk, mumbling] Latarnia. Jeszcze za jasno na latarnię.;Latarnia. Jeszcze za jasno na latarnię.;;Na koźle – oglądanie rzeczy
+b_koziol_21.mp3;Borubar;[drunk, mumbling] Na noc się przyda. Oby nie była potrzebna.;Na noc się przyda. Oby nie była potrzebna.;;Na koźle – oglądanie rzeczy
+b_koziol_22.mp3;Borubar;[drunk, mumbling] Świeci. Dobrze. Niech świeci.;Świeci. Dobrze. Niech świeci.;;Na koźle – oglądanie rzeczy
+b_koziol_23.mp3;Borubar;[drunk, mumbling] Bez niej to bym nawet konia nie widział.;Bez niej to bym nawet konia nie widział.;;Na koźle – oglądanie rzeczy
+b_koziol_24.mp3;Borubar;[drunk, mumbling] Ciepła. Jedyna ciepła rzecz w tym lesie.;Ciepła. Jedyna ciepła rzecz w tym lesie.;;Na koźle – oglądanie rzeczy
+b_koziol_25.mp3;Borubar;[drunk, mumbling] Zgasła. Potrzebuję ognia. Pochodnia by się przydała.;Zgasła. Potrzebuję ognia. Pochodnia by się przydała.;;Na koźle – oglądanie rzeczy
+b_koziol_26.mp3;Borubar;[drunk, mumbling] Pali się. Nie gaśnij mi więcej, słyszysz?;Pali się. Nie gaśnij mi więcej, słyszysz?;;Na koźle – oglądanie rzeczy
+b_koziol_27.mp3;Borubar;[drunk, mumbling] Nie. Nie teraz. Po robocie.;Nie. Nie teraz. Po robocie.;;Na koźle – oglądanie rzeczy
+b_koziol_28.mp3;Borubar;[drunk, mumbling] Powiedziałem: nie. ...No dobra. Łyczek. Dla zdrowia.;Powiedziałem: nie. ...No dobra. Łyczek. Dla zdrowia.;;Na koźle – oglądanie rzeczy
+b_koziol_29.mp3;Borubar;[drunk, mumbling] Ostatni. Słowo woźnicy.;Ostatni. Słowo woźnicy.;;Na koźle – oglądanie rzeczy
+b_koziol_30.mp3;Borubar;[drunk, mumbling] Co...? Gdzie... A, butelka. Pusta. Słowo woźnicy jest nic niewarte. Każdy to wie.;Co...? Gdzie... A, butelka. Pusta. Słowo woźnicy jest nic niewarte. Każdy to wie.;;Na koźle – oglądanie rzeczy
+b_koziol_31.mp3;Borubar;[drunk, mumbling] Pusta. Kto wypił?! ...A, ja.;Pusta. Kto wypił?! ...A, ja.;;Na koźle – oglądanie rzeczy
+b_koziol_32.mp3;Borubar;[drunk, mumbling] Pusta jak mój łeb. I jak moja sakiewka.;Pusta jak mój łeb. I jak moja sakiewka.;;Na koźle – oglądanie rzeczy
+b_koziol_33.mp3;Borubar;[drunk, mumbling] Wącham. Samo wąchanie też się liczy.;Wącham. Samo wąchanie też się liczy.;;Na koźle – oglądanie rzeczy
+b_koziol_34.mp3;Borubar;[drunk, mumbling] No. Od razu raźniej. Trochę.;No. Od razu raźniej. Trochę.;;Na koźle – oglądanie rzeczy
+b_droga_01.mp3;Borubar;[drunk, amused] Karoburg, dwanaście mil. Dwanaście! Do rana będę.;Karoburg, dwanaście mil. Dwanaście! Do rana będę.;;Rzeczy przy drodze
+b_droga_02.mp3;Borubar;[drunk, amused] Kapliczka Sigmara. Sigmarze, chroń pijaków i woźniców. Zwłaszcza tych, co są jednym i drugim.;Kapliczka Sigmara. Sigmarze, chroń pijaków i woźniców. Zwłaszcza tych, co są jednym i drugim.;;Rzeczy przy drodze
+b_droga_03.mp3;Borubar;[drunk, amused] Wisielec w klatce. No, ten już nie dojedzie.;Wisielec w klatce. No, ten już nie dojedzie.;;Rzeczy przy drodze
+b_droga_04.mp3;Borubar;[drunk, amused] Ciekawe, co zrobił. Może też zasnął na wozie.;Ciekawe, co zrobił. Może też zasnął na wozie.;;Rzeczy przy drodze
+b_droga_05.mp3;Borubar;[drunk, amused] Ktoś tu się rozbił. Szef by się ucieszył. Znaczy – nie ucieszył.;Ktoś tu się rozbił. Szef by się ucieszył. Znaczy – nie ucieszył.;;Rzeczy przy drodze
+b_droga_06.mp3;Borubar;[drunk, amused] Wóz w rowie. Woźnicy nie widać. To dobrze. Chyba.;Wóz w rowie. Woźnicy nie widać. To dobrze. Chyba.;;Rzeczy przy drodze
+b_droga_07.mp3;Borubar;[drunk, amused] Padły jeleń. Coś go zjadło. Do połowy. Najlepszą połowę.;Padły jeleń. Coś go zjadło. Do połowy. Najlepszą połowę.;;Rzeczy przy drodze
+b_droga_08.mp3;Borubar;[drunk, amused] Kruki mają kolację. Ja nie miałem.;Kruki mają kolację. Ja nie miałem.;;Rzeczy przy drodze
+b_droga_09.mp3;Borubar;[drunk, amused] Totem zwierzoludzi... Rogate łby. To już nie jest dobry las.;Totem zwierzoludzi... Rogate łby. To już nie jest dobry las.;;Rzeczy przy drodze
+b_droga_10.mp3;Borubar;[drunk, amused] Nie patrz na to, Borubar. Nie patrz. ...Za późno.;Nie patrz na to, Borubar. Nie patrz. ...Za późno.;;Rzeczy przy drodze
+b_droga_11.mp3;Borubar;[drunk, amused] Sowa. Patrzy. Wszystko dziś na mnie patrzy.;Sowa. Patrzy. Wszystko dziś na mnie patrzy.;;Rzeczy przy drodze
+b_droga_12.mp3;Borubar;[drunk, amused] Hu-hu. Też cię lubię.;Hu-hu. Też cię lubię.;;Rzeczy przy drodze
+b_droga_13.mp3;Borubar;[drunk, amused] Karoburg... dwanaście mil? Przecież mijałem już ten kamień... Albo to inny kamień. Wszystkie kamienie wyglądają tak samo.;Karoburg... dwanaście mil? Przecież mijałem już ten kamień... Albo to inny kamień. Wszystkie kamienie wyglądają tak samo.;;Rzeczy przy drodze
+b_podroz_01.mp3;Borubar;[tired] Las. Dużo lasu. Coraz więcej lasu.;Las. Dużo lasu. Coraz więcej lasu.;;Podróż przez las
+b_podroz_02.mp3;Borubar;[tired] Ciemno się robi. Trzeba zapalić latarnię.;Ciemno się robi. Trzeba zapalić latarnię.;;Podróż przez las
+b_podroz_03.mp3;Borubar;[tired] Dobra, sam zapalę. Jak zawsze wszystko sam.;Dobra, sam zapalę. Jak zawsze wszystko sam.;;Podróż przez las
+b_podroz_04.mp3;Borubar;[tired] Kto tam puka? W lesie? Dzięcioł. Na pewno dzięcioł. Nocny dzięcioł.;Kto tam puka? W lesie? Dzięcioł. Na pewno dzięcioł. Nocny dzięcioł.;;Podróż przez las
+b_podroz_05.mp3;Borubar;[tired] Co...? Ktoś coś mówił? ...Koniu, to ty?;Co...? Ktoś coś mówił? ...Koniu, to ty?;;Podróż przez las
+b_podroz_06.mp3;Borubar;[tired] Ktoś mnie woła? Tu? Zdawało mi się. Za dużo piwa. Albo za mało.;Ktoś mnie woła? Tu? Zdawało mi się. Za dużo piwa. Albo za mało.;;Podróż przez las
+b_podroz_07.mp3;Borubar;[tired] Dobra... nikt nie woła. Nikt nie puka. Wszystko w porządku.;Dobra... nikt nie woła. Nikt nie puka. Wszystko w porządku.;;Podróż przez las
+b_podroz_08.mp3;Borubar;[tired] Co to... Widziałeś to, koniku? Nie widziałeś. Ja też nie.;Co to... Widziałeś to, koniku? Nie widziałeś. Ja też nie.;;Podróż przez las
+glos_podroz_01.mp3;Głos z mgły;[distant, calling] Boruuubaaar...;Boruuubaaar...;;Podróż przez las
+mysl_podroz_01.mp3;Borubar (myśli);[whispers] Oczy mi się kleją... Muszę się czymś zająć.;Oczy mi się kleją... Muszę się czymś zająć.;;Podróż przez las
+mysl_podroz_02.mp3;Borubar (myśli);[whispers] Tylko... na chwilkę... zamknę oczy...;Tylko... na chwilkę... zamknę oczy...;;Podróż przez las
+szef_podroz_01.mp3;Szef;[distant, echoing] ...i przede wszystkim nie zasnąć...;...i przede wszystkim nie zasnąć...;;Podróż przez las
+b_ladunek_01.mp3;Borubar;[mumbling] Ciekawe, czy coś tu jest warte więcej niż moja dniówka.;Ciekawe, czy coś tu jest warte więcej niż moja dniówka.;;Ładunek na wozie
+b_ladunek_02.mp3;Borubar;[mumbling] Skrzynia. Zabita na głucho. Jak mój łeb.;Skrzynia. Zabita na głucho. Jak mój łeb.;;Ładunek na wozie
+b_ladunek_03.mp3;Borubar;[mumbling] Coś grzechocze. Pewnie gwoździe. Albo czyjeś zęby.;Coś grzechocze. Pewnie gwoździe. Albo czyjeś zęby.;;Ładunek na wozie
+b_ladunek_04.mp3;Borubar;[mumbling] Ostrożnie, kruche – pisze. Jak moje zdrowie.;Ostrożnie, kruche – pisze. Jak moje zdrowie.;;Ładunek na wozie
+b_ladunek_05.mp3;Borubar;[mumbling] Gdybym tylko wiedział, co tam jest...;Gdybym tylko wiedział, co tam jest...;;Ładunek na wozie
+b_ladunek_06.mp3;Borubar;[mumbling] Beczka. Pusta brzmi inaczej. Ta nie brzmi pusto.;Beczka. Pusta brzmi inaczej. Ta nie brzmi pusto.;;Ładunek na wozie
+b_ladunek_07.mp3;Borubar;[mumbling] Pachnie jak piwo z Altdorfu. Albo jak smoła. Jedno i drugie dobrze pali.;Pachnie jak piwo z Altdorfu. Albo jak smoła. Jedno i drugie dobrze pali.;;Ładunek na wozie
+b_ladunek_08.mp3;Borubar;[mumbling] Jak się nią dobrze zakręci, to może coś się poleje.;Jak się nią dobrze zakręci, to może coś się poleje.;;Ładunek na wozie
+b_ladunek_09.mp3;Borubar;[mumbling] Worek z czymś miękkim. Mam nadzieję, że z mąką.;Worek z czymś miękkim. Mam nadzieję, że z mąką.;;Ładunek na wozie
+b_ladunek_10.mp3;Borubar;[mumbling] Ziemniaki? Rzepa? Czyjaś teściowa?;Ziemniaki? Rzepa? Czyjaś teściowa?;;Ładunek na wozie
+b_ladunek_11.mp3;Borubar;[mumbling] Worek jak worek. Gdyby nie ta plama, nic bym nie mówił.;Worek jak worek. Gdyby nie ta plama, nic bym nie mówił.;;Ładunek na wozie
+b_obcy_01.mp3;Borubar;[nervously] Trumna. Ja wiozłem trumnę? W liście przewozowym nic nie było o trumnie.;Trumna. Ja wiozłem trumnę? W liście przewozowym nic nie było o trumnie.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_02.mp3;Borubar;[nervously] Nie stukaj. Proszę cię, tylko nie stukaj.;Nie stukaj. Proszę cię, tylko nie stukaj.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_03.mp3;Borubar;[nervously] Na skrzyni ktoś wypisał moje imię. Ładnym charakterem pisma. Ja tak ładnie nie piszę.;Na skrzyni ktoś wypisał moje imię. Ładnym charakterem pisma. Ja tak ładnie nie piszę.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_04.mp3;Borubar;[nervously] BORUBAR. Jak na nagrobku. Dzięki, bardzo pocieszające.;BORUBAR. Jak na nagrobku. Dzięki, bardzo pocieszające.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_05.mp3;Borubar;[nervously] Dzwon. Z kapliczki? Kto kradnie dzwony?;Dzwon. Z kapliczki? Kto kradnie dzwony?;;Cudzy ładunek (wydłużony wóz)
+b_obcy_06.mp3;Borubar;[nervously] Nie ruszam. Jeszcze zadzwoni i ktoś przyjdzie.;Nie ruszam. Jeszcze zadzwoni i ktoś przyjdzie.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_07.mp3;Borubar;[nervously] Buty. Dużo butów. Wszystkie lewe.;Buty. Dużo butów. Wszystkie lewe.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_08.mp3;Borubar;[nervously] Ciekawe, gdzie są właściciele. Nie, wcale nie ciekawe.;Ciekawe, gdzie są właściciele. Nie, wcale nie ciekawe.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_09.mp3;Borubar;[nervously] Kołyska. Pusta. I niech tak zostanie.;Kołyska. Pusta. I niech tak zostanie.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_10.mp3;Borubar;[nervously] Kto wiezie kołyskę przez las w nocy? No, oprócz mnie.;Kto wiezie kołyskę przez las w nocy? No, oprócz mnie.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_11.mp3;Borubar;[nervously] Lustro pod szmatą. Nie będę patrzył. Wiem, jak wyglądam.;Lustro pod szmatą. Nie będę patrzył. Wiem, jak wyglądam.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_12.mp3;Borubar;[nervously] Coś się w nim ruszyło. To ja. To na pewno ja.;Coś się w nim ruszyło. To ja. To na pewno ja.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_13.mp3;Borubar;[nervously] Martwy kruk w klatce. Też pewnie wiózł coś do Karoburga.;Martwy kruk w klatce. Też pewnie wiózł coś do Karoburga.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_14.mp3;Borubar;[nervously] Patrzy na mnie. Martwy, a patrzy.;Patrzy na mnie. Martwy, a patrzy.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_15.mp3;Borubar;[nervously] Coś drapie od środka. Ja nic nie słyszałem. Nic.;Coś drapie od środka. Ja nic nie słyszałem. Nic.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_16.mp3;Borubar;[nervously] Szef mówił: nie otwierać towaru. Pierwszy raz się z nim zgadzam.;Szef mówił: nie otwierać towaru. Pierwszy raz się z nim zgadzam.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_17.mp3;Borubar;[nervously] Skrzynia na łańcuchach. Coś tu ktoś bardzo chciał zamknąć.;Skrzynia na łańcuchach. Coś tu ktoś bardzo chciał zamknąć.;;Cudzy ładunek (wydłużony wóz)
+b_obcy_18.mp3;Borubar;[nervously] Łańcuch zimny jak lód. W środku chyba też.;Łańcuch zimny jak lód. W środku chyba też.;;Cudzy ładunek (wydłużony wóz)
+b_sen_01.mp3;Borubar;[startled] Hę?! Nie śpię! Nie śpię...;Hę?! Nie śpię! Nie śpię...;;Przysypianie
+b_sen_02.mp3;Borubar;[startled] Co? Kto? A, to ja.;Co? Kto? A, to ja.;;Przysypianie
+b_sen_03.mp3;Borubar;[startled] Spokojnie, koniku. Ja tylko... sprawdzałem powieki.;Spokojnie, koniku. Ja tylko... sprawdzałem powieki.;;Przysypianie
+b_sen_04.mp3;Borubar;[startled] Ojej. Mało brakowało.;Ojej. Mało brakowało.;;Przysypianie
+b_sen_05.mp3;Borubar;[startled] Nie spać, Borubar. Nie spać, cholera.;Nie spać, Borubar. Nie spać, cholera.;;Przysypianie
+b_sen_06.mp3;Borubar;[startled] Kurwa, przysnąłem. Nikt nie widział. Nikt.;Kurwa, przysnąłem. Nikt nie widział. Nikt.;;Przysypianie
+b_sen_07.mp3;Borubar;[startled] Hę?! Gdzie... A, droga. Jest droga. Dobrze.;Hę?! Gdzie... A, droga. Jest droga. Dobrze.;;Przysypianie
+b_sen_08.mp3;Borubar;[startled] Ja tylko mrugnąłem! Trochę dłużej.;Ja tylko mrugnąłem! Trochę dłużej.;;Przysypianie
+b_sen_09.mp3;Borubar;[startled] Koniu, czemu mnie nie obudziłeś?!;Koniu, czemu mnie nie obudziłeś?!;;Przysypianie
+b_sen_10.mp3;Borubar;[startled] Psia mać... Szef by mnie zabił. Jakby wiedział.;Psia mać... Szef by mnie zabił. Jakby wiedział.;;Przysypianie
+b_mgla_01.mp3;Borubar;[confused] Co jest, do cholery...?;Co jest, do cholery...?;;Przebudzenie w mgle
+b_mgla_02.mp3;Borubar;[confused] Przecież jeszcze przed chwilą było jasno...;Przecież jeszcze przed chwilą było jasno...;;Przebudzenie w mgle
+b_mgla_03.mp3;Borubar;[confused] Gdzie droga? Była tu droga. Drogi tak po prostu nie znikają.;Gdzie droga? Była tu droga. Drogi tak po prostu nie znikają.;;Przebudzenie w mgle
+b_mgla_04.mp3;Borubar;[confused] Spokojnie, koniku, spokojnie... Dobra. Jedziemy. Powoli. Byle przed siebie.;Spokojnie, koniku, spokojnie... Dobra. Jedziemy. Powoli. Byle przed siebie.;;Przebudzenie w mgle
+b_mgla_05.mp3;Borubar;[confused] Słyszysz? Nic nie słyszysz. Szczęściarz.;Słyszysz? Nic nie słyszysz. Szczęściarz.;;Przebudzenie w mgle
+b_mgla_06.mp3;Borubar;[confused] Kurwa! W coś przywaliłem!;Kurwa! W coś przywaliłem!;;Przebudzenie w mgle
+b_mgla_07.mp3;Borubar;[confused] Prrr! Stój! ...Stoimy.;Prrr! Stój! ...Stoimy.;;Przebudzenie w mgle
+b_mgla_08.mp3;Borubar;[confused] Coś walnęło z tyłu. Trzeba zejść i zobaczyć. Szef mnie zabije, jak to tylne koło.;Coś walnęło z tyłu. Trzeba zejść i zobaczyć. Szef mnie zabije, jak to tylne koło.;;Przebudzenie w mgle
+b_anomalia_01.mp3;Borubar;[nervously] Nie... nie tędy. Bez wozu to ja tu zginę.;Nie... nie tędy. Bez wozu to ja tu zginę.;;Wóz, który się nie kończy
+b_anomalia_02.mp3;Borubar;[nervously] Koło całe. Ale co to za kłaki...? Wygląda jak włosy. Długie. Czarne.;Koło całe. Ale co to za kłaki...? Wygląda jak włosy. Długie. Czarne.;;Wóz, który się nie kończy
+b_anomalia_03.mp3;Borubar;[nervously] I te rysy na desce... Jakby pazurami. Nie, nie, nie. Wracam na kozioł i spadam stąd.;I te rysy na desce... Jakby pazurami. Nie, nie, nie. Wracam na kozioł i spadam stąd.;;Wóz, który się nie kończy
+b_anomalia_04.mp3;Borubar;[nervously] Hm. Ten wóz był chyba krótszy.;Hm. Ten wóz był chyba krótszy.;;Wóz, który się nie kończy
+b_anomalia_05.mp3;Borubar;[nervously] Dwadzieścia metrów wozu. Kto to, kurwa, zamawiał?;Dwadzieścia metrów wozu. Kto to, kurwa, zamawiał?;;Wóz, który się nie kończy
+b_anomalia_06.mp3;Borubar;[nervously] Ile to ma kół?! Tego nie było w liście przewozowym.;Ile to ma kół?! Tego nie było w liście przewozowym.;;Wóz, który się nie kończy
+b_anomalia_07.mp3;Borubar;[nervously, hesitant] ...No nie. To już chyba przesada.;...No nie. To już chyba przesada.;;Wóz, który się nie kończy
+b_anomalia_08.mp3;Borubar;[nervously] Nie ma konia. Nie ma dyszla. Nie ma drogi.;Nie ma konia. Nie ma dyszla. Nie ma drogi.;;Wóz, który się nie kończy
+b_anomalia_09.mp3;Borubar;[nervously] Ale za to jest mgła. Fantastycznie.;Ale za to jest mgła. Fantastycznie.;;Wóz, który się nie kończy
+b_anomalia_10.mp3;Borubar;[nervously] Szef mówił, żeby nie zgubić wozu. Technicznie rzecz biorąc... jeszcze go mam.;Szef mówił, żeby nie zgubić wozu. Technicznie rzecz biorąc... jeszcze go mam.;;Wóz, który się nie kończy
+mysl_anomalia_01.mp3;Borubar (myśli);[whispers] Tył wozu. Tylne koło.;Tył wozu. Tylne koło.;;Wóz, który się nie kończy
+b_przetrwanie_01.mp3;Borubar;[scared, quietly] Jeszcze się pali. Zapasowe są w skrzynce. Oszczędzaj, Borubar.;Jeszcze się pali. Zapasowe są w skrzynce. Oszczędzaj, Borubar.;;Mgła – szukanie konia
+b_przetrwanie_02.mp3;Borubar;[scared, quietly] Pusto. Ostatnią spaliłem. Dobrze mi tak.;Pusto. Ostatnią spaliłem. Dobrze mi tak.;;Mgła – szukanie konia
+b_przetrwanie_03.mp3;Borubar;[scared, quietly] Nowa pochodnia. Ta musi wystarczyć.;Nowa pochodnia. Ta musi wystarczyć.;;Mgła – szukanie konia
+b_przetrwanie_04.mp3;Borubar;[scared, quietly] Koń nie mógł daleko odejść. Konie tak nie znikają. Ludzie tak... znikają. Konie nie.;Koń nie mógł daleko odejść. Konie tak nie znikają. Ludzie tak... znikają. Konie nie.;;Mgła – szukanie konia
+b_przetrwanie_05.mp3;Borubar;[scared, quietly] Ślady kopyt. Prowadzą w las. No oczywiście, że w las.;Ślady kopyt. Prowadzą w las. No oczywiście, że w las.;;Mgła – szukanie konia
+b_przetrwanie_06.mp3;Borubar;[scared, quietly] Koniu! Ty draniu! Chodź tu. Nie bój się. Ja się boję za nas dwóch.;Koniu! Ty draniu! Chodź tu. Nie bój się. Ja się boję za nas dwóch.;;Mgła – szukanie konia
+b_przetrwanie_07.mp3;Borubar;[scared, quietly] Dobra. Wracamy. Gdzie był wóz? Tam. Chyba tam. Na pewno tam.;Dobra. Wracamy. Gdzie był wóz? Tam. Chyba tam. Na pewno tam.;;Mgła – szukanie konia
+b_przetrwanie_08.mp3;Borubar;[scared, quietly] O, dyszel wrócił. Nie pytam. Nie chcę wiedzieć.;O, dyszel wrócił. Nie pytam. Nie chcę wiedzieć.;;Mgła – szukanie konia
+b_przetrwanie_09.mp3;Borubar;[shouting] Jest! Zaprzęgnięty! Na kozioł, Borubar! JUŻ!;Jest! Zaprzęgnięty! Na kozioł, Borubar! JUŻ!;;Mgła – szukanie konia
+mysl_przetrwanie_01.mp3;Borubar (myśli);[whispers] Potrzebuję światła. Pochodnia była przy koźle. Po lewej.;Potrzebuję światła. Pochodnia była przy koźle. Po lewej.;;Mgła – szukanie konia
+mysl_przetrwanie_02.mp3;Borubar (myśli);[whispers] Wóz to jedyne pewne miejsce. Nie odchodź za daleko. I nie gaś ognia.;Wóz to jedyne pewne miejsce. Nie odchodź za daleko. I nie gaś ognia.;;Mgła – szukanie konia
+b_glosy_01.mp3;Borubar;[scared] Jak ktoś mnie teraz woła, to niech podejdzie. Ja już nie mam siły.;Jak ktoś mnie teraz woła, to niech podejdzie. Ja już nie mam siły.;;Mgła – głosy, potwór, reakcje
+b_glosy_02.mp3;Borubar;[scared] Nie idę. Nie idę. Znam takie bajki. Wszystkie źle się kończą.;Nie idę. Nie idę. Znam takie bajki. Wszystkie źle się kończą.;;Mgła – głosy, potwór, reakcje
+b_glosy_03.mp3;Borubar;[scared] Szef? Tutaj? Szef nie wychodzi z kantoru nawet po wypłatę.;Szef? Tutaj? Szef nie wychodzi z kantoru nawet po wypłatę.;;Mgła – głosy, potwór, reakcje
+b_glosy_04.mp3;Borubar;[scared] Dziecko w lesie, w nocy. Nie. Po prostu nie.;Dziecko w lesie, w nocy. Nie. Po prostu nie.;;Mgła – głosy, potwór, reakcje
+b_glosy_05.mp3;Borubar;[scared] Wołaj sobie. Ja stoję przy wozie.;Wołaj sobie. Ja stoję przy wozie.;;Mgła – głosy, potwór, reakcje
+b_glosy_06.mp3;Borubar;[scared] Coś tam stoi. Między drzewami. Nie patrz. Patrz. Nie patrz!;Coś tam stoi. Między drzewami. Nie patrz. Patrz. Nie patrz!;;Mgła – głosy, potwór, reakcje
+b_glosy_07.mp3;Borubar;[scared] Było bliżej. Przysięgam, że było bliżej.;Było bliżej. Przysięgam, że było bliżej.;;Mgła – głosy, potwór, reakcje
+b_glosy_08.mp3;Borubar;[scared] To tylko drzewo. Drzewa nie mają oczu. Prawda?;To tylko drzewo. Drzewa nie mają oczu. Prawda?;;Mgła – głosy, potwór, reakcje
+b_glosy_09.mp3;Borubar;[scared] Czarne oczy. Czemu one są takie czarne?;Czarne oczy. Czemu one są takie czarne?;;Mgła – głosy, potwór, reakcje
+b_glosy_10.mp3;Borubar;[scared] Słyszysz? Dzwoneczki od uprzęży! To on! Gdzieś tam...;Słyszysz? Dzwoneczki od uprzęży! To on! Gdzieś tam...;;Mgła – głosy, potwór, reakcje
+b_glosy_11.mp3;Borubar;[scared] Nie! Zgasła! Krzesiwo, gdzie krzesiwo...;Nie! Zgasła! Krzesiwo, gdzie krzesiwo...;;Mgła – głosy, potwór, reakcje
+b_glosy_12.mp3;Borubar;[scared] Latarnia... zgasła. Sama. Latarnie same nie gasną.;Latarnia... zgasła. Sama. Latarnie same nie gasną.;;Mgła – głosy, potwór, reakcje
+b_glosy_13.mp3;Borubar;[scared, hesitant] ...O kurwa.;...O kurwa.;;Mgła – głosy, potwór, reakcje
+b_glosy_14.mp3;Borubar;[shouting] Precz! PRECZ! ...Poszło. Na razie poszło.;Precz! PRECZ! ...Poszło. Na razie poszło.;;Mgła – głosy, potwór, reakcje
+b_glosy_15.mp3;Borubar;[scared] Wynoś się! Ogień! Masz ogień!;Wynoś się! Ogień! Masz ogień!;;Mgła – głosy, potwór, reakcje
+b_glosy_16.mp3;Borubar;[shouting] Nie dziś! NIE DZIŚ!;Nie dziś! NIE DZIŚ!;;Mgła – głosy, potwór, reakcje
+b_glosy_17.mp3;Borubar;[scared] A masz! I jeszcze raz!;A masz! I jeszcze raz!;;Mgła – głosy, potwór, reakcje
+b_glosy_18.mp3;Borubar;[scared] Gdzie... Przecież tu stał. Stał tu koń!;Gdzie... Przecież tu stał. Stał tu koń!;;Mgła – głosy, potwór, reakcje
+b_glosy_19.mp3;Borubar;[shouting] Coś... coś biegnie! ZA MNĄ!;Coś... coś biegnie! ZA MNĄ!;;Mgła – głosy, potwór, reakcje
+b_glosy_20.mp3;Borubar;[scared] Po ciemku śladów nie zobaczę. Ogień. Najpierw ogień.;Po ciemku śladów nie zobaczę. Ogień. Najpierw ogień.;;Mgła – głosy, potwór, reakcje
+b_glosy_21.mp3;Borubar;[scared] Dzwoneczki... Tam! Z tamtej strony. Za śladami.;Dzwoneczki... Tam! Z tamtej strony. Za śladami.;;Mgła – głosy, potwór, reakcje
+b_glosy_22.mp3;Borubar;[scared] Zgubiłem ślady. Wróć do wozu, Borubar. Ślady zaczynają się przed dyszlem.;Zgubiłem ślady. Wróć do wozu, Borubar. Ślady zaczynają się przed dyszlem.;;Mgła – głosy, potwór, reakcje
+glos_glosy_01.mp3;Głos z mgły;[distant, calling] Boruuubaaar...!;Boruuubaaar...!;;Mgła – głosy, potwór, reakcje
+glos_glosy_02.mp3;Głos z mgły;[distant, calling] Borubar! Tutaj! Zostaw ten wóz, idioto!;Borubar! Tutaj! Zostaw ten wóz, idioto!;;Mgła – głosy, potwór, reakcje
+glos_glosy_03.mp3;Głos z mgły;;;EFEKT DŹWIĘKOWY (Sound Effects): Child sobbing and crying far away in a foggy night forest, faint and echoing;Mgła – głosy, potwór, reakcje
+glos_glosy_04.mp3;Głos z mgły;[distant, calling] Pomocy...!;Pomocy...!;;Mgła – głosy, potwór, reakcje
+glos_glosy_05.mp3;Głos z mgły;;;EFEKT DŹWIĘKOWY (Sound Effects): A single small bell ringing far away in a foggy night forest, faint echo;Mgła – głosy, potwór, reakcje
+b_poscig_01.mp3;Borubar;[shouting] Wio! WIO!;Wio! WIO!;;Pościg
+b_poscig_02.mp3;Borubar;[shouting] Dawaj, koniku! Dawaj!;Dawaj, koniku! Dawaj!;;Pościg
+b_poscig_03.mp3;Borubar;[shouting] Szybciej, do cholery!;Szybciej, do cholery!;;Pościg
+b_poscig_04.mp3;Borubar;[shouting] WIO! Gnaj, koniu! GNAJ!;WIO! Gnaj, koniu! GNAJ!;;Pościg
+b_poscig_05.mp3;Borubar;[shouting] Jest droga! Skąd tu droga? Nieważne! Jedziemy!;Jest droga! Skąd tu droga? Nieważne! Jedziemy!;;Pościg
+b_poscig_06.mp3;Borubar;[shouting] Z PRAWEJ! Z prawej idzie!;Z PRAWEJ! Z prawej idzie!;;Pościg
+b_poscig_07.mp3;Borubar;[shouting] Po prawej! Biegnie!;Po prawej! Biegnie!;;Pościg
+b_poscig_08.mp3;Borubar;[shouting] Z LEWEJ! Z lewej!;Z LEWEJ! Z lewej!;;Pościg
+b_poscig_09.mp3;Borubar;[shouting] Lewa strona! Szybkie jest!;Lewa strona! Szybkie jest!;;Pościg
+b_poscig_10.mp3;Borubar;[shouting] Ognia chcesz?! MASZ OGNIA!;Ognia chcesz?! MASZ OGNIA!;;Pościg
+b_poscig_11.mp3;Borubar;[shouting] Precz od mojego wozu!;Precz od mojego wozu!;;Pościg
+b_poscig_12.mp3;Borubar;[shouting] Nie dziś, bydlaku! Nie dziś!;Nie dziś, bydlaku! Nie dziś!;;Pościg
+b_poscig_13.mp3;Borubar;[shouting] Jeszcze raz! No chodź! ...Nie, nie chodź.;Jeszcze raz! No chodź! ...Nie, nie chodź.;;Pościg
+b_poscig_14.mp3;Borubar;[shouting] Zostaje... zostaje w lesie. Nie wychodzi. Ha! NIE WYCHODZI!;Zostaje... zostaje w lesie. Nie wychodzi. Ha! NIE WYCHODZI!;;Pościg
+b_final_01.mp3;Borubar;[exhausted] Borubar. Transport. Towar do Karoburga.;Borubar. Transport. Towar do Karoburga.;;Brama Carroburga
+b_final_02.mp3;Borubar;[exhausted] No... ja jeździłem. Chyba.;No... ja jeździłem. Chyba.;;Brama Carroburga
+b_final_03.mp3;Borubar;[exhausted] Kurwa, ja już nigdy nie pojadę nocą przez ten las.;Kurwa, ja już nigdy nie pojadę nocą przez ten las.;;Brama Carroburga
+b_final_04.mp3;Borubar;[exhausted, hesitant] ...Co znowu?;...Co znowu?;;Brama Carroburga
+straz_final_01.mp3;Strażnik;[stern] Stój! Kto jedzie o takiej porze?!;Stój! Kto jedzie o takiej porze?!;;Brama Carroburga
+straz_final_02.mp3;Strażnik;[stern] Przez las? Nocą? Nikt nie jeździ nocą przez ten las, człowieku.;Przez las? Nocą? Nikt nie jeździ nocą przez ten las, człowieku.;;Brama Carroburga
+straz_final_03.mp3;Strażnik;[stern] Blady jesteś jak trup. I czemu ten koń tak się trzęsie?;Blady jesteś jak trup. I czemu ten koń tak się trzęsie?;;Brama Carroburga
