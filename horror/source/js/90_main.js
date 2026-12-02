@@ -34,7 +34,7 @@
     G.player.init();
     lt.textContent = 'Coś się porusza w mgle…'; await tick();
     G.monster.init();
-    G.vo.probe().then(n => { if (n) console.log('voice-over: ' + n + ' nagrań (' + G.vo.ext + ')'); }).catch(() => { });
+    G.vo.probe().then(n => { if (n) { console.log('voice-over: ' + n + ' nagrań'); G.vo.prefetch(); } }).catch(() => { });
     G.post.rebuild();
     G.resize();
     G.state.booted = true;

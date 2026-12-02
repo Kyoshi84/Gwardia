@@ -186,3 +186,745 @@ G.LINES = {
 "Przez las? Nocą? Nikt nie jeździ nocą przez ten las, człowieku.": "STRAZ_FINAL_02",
 "Blady jesteś jak trup. I czemu ten koń tak się trzęsie?": "STRAZ_FINAL_03"
 };
+G.VOICE = {
+"B_ANOMALIA_01": [
+"b_anomalia_01.mp3",
+3.082
+],
+"B_ANOMALIA_02": [
+"b_anomalia_02.mp3",
+9.091
+],
+"B_ANOMALIA_03": [
+"b_anomalia_03.mp3",
+9.639
+],
+"B_ANOMALIA_04": [
+"b_anomalia_04.mp3",
+3.004
+],
+"B_ANOMALIA_05": [
+"b_anomalia_05.mp3",
+2.926
+],
+"B_ANOMALIA_06": [
+"b_anomalia_06.mp3",
+3.318
+],
+"B_ANOMALIA_07": [
+"b_anomalia_07.mp3",
+3.082
+],
+"B_ANOMALIA_08": [
+"b_anomalia_08.mp3",
+3.082
+],
+"B_ANOMALIA_09": [
+"b_anomalia_09.mp3",
+3.004
+],
+"B_ANOMALIA_10": [
+"b_anomalia_10.mp3",
+6.609
+],
+"B_DROGA_01": [
+"b_droga_01.mp3",
+4.362
+],
+"B_DROGA_02": [
+"b_droga_02.mp3",
+10.527
+],
+"B_DROGA_03": [
+"b_droga_03.mp3",
+4.441
+],
+"B_DROGA_04": [
+"b_droga_04.mp3",
+3.004
+],
+"B_DROGA_05": [
+"b_droga_05.mp3",
+6.766
+],
+"B_DROGA_06": [
+"b_droga_06.mp3",
+4.676
+],
+"B_DROGA_07": [
+"b_droga_07.mp3",
+7.001
+],
+"B_DROGA_08": [
+"b_droga_08.mp3",
+3.631
+],
+"B_DROGA_09": [
+"b_droga_09.mp3",
+4.989
+],
+"B_DROGA_10": [
+"b_droga_10.mp3",
+3.971
+],
+"B_DROGA_11": [
+"b_droga_11.mp3",
+5.799
+],
+"B_DROGA_12": [
+"b_droga_12.mp3",
+2.194
+],
+"B_DROGA_13": [
+"b_droga_13.mp3",
+9.326
+],
+"B_FINAL_01": [
+"b_final_01.mp3",
+3.474
+],
+"B_FINAL_02": [
+"b_final_02.mp3",
+3.971
+],
+"B_FINAL_03": [
+"b_final_03.mp3",
+3.631
+],
+"B_FINAL_04": [
+"b_final_04.mp3",
+1.802
+],
+"B_GLOSY_01": [
+"b_glosy_01.mp3",
+3.709
+],
+"B_GLOSY_02": [
+"b_glosy_02.mp3",
+3.788
+],
+"B_GLOSY_03": [
+"b_glosy_03.mp3",
+4.519
+],
+"B_GLOSY_04": [
+"b_glosy_04.mp3",
+3.709
+],
+"B_GLOSY_05": [
+"b_glosy_05.mp3",
+2.273
+],
+"B_GLOSY_06": [
+"b_glosy_06.mp3",
+6.269
+],
+"B_GLOSY_07": [
+"b_glosy_07.mp3",
+2.429
+],
+"B_GLOSY_08": [
+"b_glosy_08.mp3",
+3.631
+],
+"B_GLOSY_09": [
+"b_glosy_09.mp3",
+2.926
+],
+"B_GLOSY_10": [
+"b_glosy_10.mp3",
+5.068
+],
+"B_GLOSY_11": [
+"b_glosy_11.mp3",
+3.004
+],
+"B_GLOSY_12": [
+"b_glosy_12.mp3",
+5.564
+],
+"B_GLOSY_13": [
+"b_glosy_13.mp3",
+1.071
+],
+"B_GLOSY_14": [
+"b_glosy_14.mp3",
+4.362
+],
+"B_GLOSY_15": [
+"b_glosy_15.mp3",
+3.318
+],
+"B_GLOSY_16": [
+"b_glosy_16.mp3",
+2.847
+],
+"B_GLOSY_17": [
+"b_glosy_17.mp3",
+1.724
+],
+"B_GLOSY_18": [
+"b_glosy_18.mp3",
+2.508
+],
+"B_GLOSY_19": [
+"b_glosy_19.mp3",
+3.161
+],
+"B_GLOSY_20": [
+"b_glosy_20.mp3",
+5.329
+],
+"B_GLOSY_21": [
+"b_glosy_21.mp3",
+3.553
+],
+"B_GLOSY_22": [
+"b_glosy_22.mp3",
+5.721
+],
+"B_KARCZMA_01": [
+"b_karczma_01.mp3",
+4.284
+],
+"B_KARCZMA_02": [
+"b_karczma_02.mp3",
+2.769
+],
+"B_KOZIOL_01": [
+"b_koziol_01.mp3",
+3.004
+],
+"B_KOZIOL_02": [
+"b_koziol_02.mp3",
+3.971
+],
+"B_KOZIOL_03": [
+"b_koziol_03.mp3",
+5.642
+],
+"B_KOZIOL_04": [
+"b_koziol_04.mp3",
+3.709
+],
+"B_KOZIOL_05": [
+"b_koziol_05.mp3",
+2.508
+],
+"B_KOZIOL_06": [
+"b_koziol_06.mp3",
+4.284
+],
+"B_KOZIOL_07": [
+"b_koziol_07.mp3",
+2.586
+],
+"B_KOZIOL_08": [
+"b_koziol_08.mp3",
+3.971
+],
+"B_KOZIOL_09": [
+"b_koziol_09.mp3",
+3.161
+],
+"B_KOZIOL_10": [
+"b_koziol_10.mp3",
+3.318
+],
+"B_KOZIOL_11": [
+"b_koziol_11.mp3",
+4.127
+],
+"B_KOZIOL_12": [
+"b_koziol_12.mp3",
+1.802
+],
+"B_KOZIOL_13": [
+"b_koziol_13.mp3",
+3.866
+],
+"B_KOZIOL_14": [
+"b_koziol_14.mp3",
+4.676
+],
+"B_KOZIOL_15": [
+"b_koziol_15.mp3",
+3.082
+],
+"B_KOZIOL_16": [
+"b_koziol_16.mp3",
+3.239
+],
+"B_KOZIOL_17": [
+"b_koziol_17.mp3",
+3.474
+],
+"B_KOZIOL_18": [
+"b_koziol_18.mp3",
+3.866
+],
+"B_KOZIOL_19": [
+"b_koziol_19.mp3",
+4.362
+],
+"B_KOZIOL_20": [
+"b_koziol_20.mp3",
+3.474
+],
+"B_KOZIOL_21": [
+"b_koziol_21.mp3",
+3.161
+],
+"B_KOZIOL_22": [
+"b_koziol_22.mp3",
+2.273
+],
+"B_KOZIOL_23": [
+"b_koziol_23.mp3",
+2.038
+],
+"B_KOZIOL_24": [
+"b_koziol_24.mp3",
+3.161
+],
+"B_KOZIOL_25": [
+"b_koziol_25.mp3",
+3.788
+],
+"B_KOZIOL_26": [
+"b_koziol_26.mp3",
+3.318
+],
+"B_KOZIOL_27": [
+"b_koziol_27.mp3",
+2.194
+],
+"B_KOZIOL_28": [
+"b_koziol_28.mp3",
+6.531
+],
+"B_KOZIOL_29": [
+"b_koziol_29.mp3",
+3.004
+],
+"B_KOZIOL_30": [
+"b_koziol_30.mp3",
+8.594
+],
+"B_KOZIOL_31": [
+"b_koziol_31.mp3",
+3.004
+],
+"B_KOZIOL_32": [
+"b_koziol_32.mp3",
+4.127
+],
+"B_KOZIOL_33": [
+"b_koziol_33.mp3",
+2.847
+],
+"B_KOZIOL_34": [
+"b_koziol_34.mp3",
+3.082
+],
+"B_LADUNEK_01": [
+"b_ladunek_01.mp3",
+3.788
+],
+"B_LADUNEK_02": [
+"b_ladunek_02.mp3",
+3.709
+],
+"B_LADUNEK_03": [
+"b_ladunek_03.mp3",
+5.878
+],
+"B_LADUNEK_04": [
+"b_ladunek_04.mp3",
+4.127
+],
+"B_LADUNEK_05": [
+"b_ladunek_05.mp3",
+2.691
+],
+"B_LADUNEK_06": [
+"b_ladunek_06.mp3",
+5.068
+],
+"B_LADUNEK_07": [
+"b_ladunek_07.mp3",
+6.766
+],
+"B_LADUNEK_08": [
+"b_ladunek_08.mp3",
+3.239
+],
+"B_LADUNEK_09": [
+"b_ladunek_09.mp3",
+3.788
+],
+"B_LADUNEK_10": [
+"b_ladunek_10.mp3",
+3.396
+],
+"B_LADUNEK_11": [
+"b_ladunek_11.mp3",
+4.127
+],
+"B_MGLA_01": [
+"b_mgla_01.mp3",
+2.116
+],
+"B_MGLA_02": [
+"b_mgla_02.mp3",
+2.769
+],
+"B_MGLA_03": [
+"b_mgla_03.mp3",
+4.598
+],
+"B_MGLA_04": [
+"b_mgla_04.mp3",
+6.922
+],
+"B_MGLA_05": [
+"b_mgla_05.mp3",
+3.474
+],
+"B_MGLA_06": [
+"b_mgla_06.mp3",
+2.194
+],
+"B_MGLA_07": [
+"b_mgla_07.mp3",
+3.161
+],
+"B_MGLA_08": [
+"b_mgla_08.mp3",
+5.878
+],
+"B_OBCY_01": [
+"b_obcy_01.mp3",
+5.146
+],
+"B_OBCY_02": [
+"b_obcy_02.mp3",
+2.586
+],
+"B_OBCY_03": [
+"b_obcy_03.mp3",
+4.989
+],
+"B_OBCY_04": [
+"b_obcy_04.mp3",
+4.911
+],
+"B_OBCY_05": [
+"b_obcy_05.mp3",
+3.161
+],
+"B_OBCY_06": [
+"b_obcy_06.mp3",
+2.508
+],
+"B_OBCY_07": [
+"b_obcy_07.mp3",
+4.206
+],
+"B_OBCY_08": [
+"b_obcy_08.mp3",
+4.598
+],
+"B_OBCY_09": [
+"b_obcy_09.mp3",
+3.709
+],
+"B_OBCY_10": [
+"b_obcy_10.mp3",
+3.971
+],
+"B_OBCY_11": [
+"b_obcy_11.mp3",
+3.553
+],
+"B_OBCY_12": [
+"b_obcy_12.mp3",
+3.474
+],
+"B_OBCY_13": [
+"b_obcy_13.mp3",
+4.676
+],
+"B_OBCY_14": [
+"b_obcy_14.mp3",
+2.847
+],
+"B_OBCY_15": [
+"b_obcy_15.mp3",
+3.318
+],
+"B_OBCY_16": [
+"b_obcy_16.mp3",
+4.519
+],
+"B_OBCY_17": [
+"b_obcy_17.mp3",
+4.598
+],
+"B_OBCY_18": [
+"b_obcy_18.mp3",
+3.709
+],
+"B_PODROZ_01": [
+"b_podroz_01.mp3",
+3.318
+],
+"B_PODROZ_02": [
+"b_podroz_02.mp3",
+3.709
+],
+"B_PODROZ_03": [
+"b_podroz_03.mp3",
+3.239
+],
+"B_PODROZ_04": [
+"b_podroz_04.mp3",
+5.956
+],
+"B_PODROZ_05": [
+"b_podroz_05.mp3",
+3.866
+],
+"B_PODROZ_06": [
+"b_podroz_06.mp3",
+7.001
+],
+"B_PODROZ_07": [
+"b_podroz_07.mp3",
+5.721
+],
+"B_PODROZ_08": [
+"b_podroz_08.mp3",
+5.956
+],
+"B_POSCIG_01": [
+"b_poscig_01.mp3",
+1.802
+],
+"B_POSCIG_02": [
+"b_poscig_02.mp3",
+1.489
+],
+"B_POSCIG_03": [
+"b_poscig_03.mp3",
+1.489
+],
+"B_POSCIG_04": [
+"b_poscig_04.mp3",
+3.318
+],
+"B_POSCIG_05": [
+"b_poscig_05.mp3",
+3.553
+],
+"B_POSCIG_06": [
+"b_poscig_06.mp3",
+1.881
+],
+"B_POSCIG_07": [
+"b_poscig_07.mp3",
+1.881
+],
+"B_POSCIG_08": [
+"b_poscig_08.mp3",
+1.646
+],
+"B_POSCIG_09": [
+"b_poscig_09.mp3",
+1.802
+],
+"B_POSCIG_10": [
+"b_poscig_10.mp3",
+2.273
+],
+"B_POSCIG_11": [
+"b_poscig_11.mp3",
+1.959
+],
+"B_POSCIG_12": [
+"b_poscig_12.mp3",
+2.194
+],
+"B_POSCIG_13": [
+"b_poscig_13.mp3",
+3.631
+],
+"B_POSCIG_14": [
+"b_poscig_14.mp3",
+7.158
+],
+"B_PRZETRWANIE_01": [
+"b_przetrwanie_01.mp3",
+5.407
+],
+"B_PRZETRWANIE_02": [
+"b_przetrwanie_02.mp3",
+3.866
+],
+"B_PRZETRWANIE_03": [
+"b_przetrwanie_03.mp3",
+2.351
+],
+"B_PRZETRWANIE_04": [
+"b_przetrwanie_04.mp3",
+8.594
+],
+"B_PRZETRWANIE_05": [
+"b_przetrwanie_05.mp3",
+4.049
+],
+"B_PRZETRWANIE_06": [
+"b_przetrwanie_06.mp3",
+5.068
+],
+"B_PRZETRWANIE_07": [
+"b_przetrwanie_07.mp3",
+6.191
+],
+"B_PRZETRWANIE_08": [
+"b_przetrwanie_08.mp3",
+3.004
+],
+"B_PRZETRWANIE_09": [
+"b_przetrwanie_09.mp3",
+4.676
+],
+"B_SEN_01": [
+"b_sen_01.mp3",
+3.788
+],
+"B_SEN_02": [
+"b_sen_02.mp3",
+2.508
+],
+"B_SEN_03": [
+"b_sen_03.mp3",
+4.989
+],
+"B_SEN_04": [
+"b_sen_04.mp3",
+2.038
+],
+"B_SEN_05": [
+"b_sen_05.mp3",
+3.318
+],
+"B_SEN_06": [
+"b_sen_06.mp3",
+3.788
+],
+"B_SEN_07": [
+"b_sen_07.mp3",
+3.239
+],
+"B_SEN_08": [
+"b_sen_08.mp3",
+2.691
+],
+"B_SEN_09": [
+"b_sen_09.mp3",
+2.351
+],
+"B_SEN_10": [
+"b_sen_10.mp3",
+3.318
+],
+"B_WYJAZD_01": [
+"b_wyjazd_01.mp3",
+1.881
+],
+"B_WYJAZD_02": [
+"b_wyjazd_02.mp3",
+6.034
+],
+"GLOS_GLOSY_01": [
+"glos_glosy_01.mp3",
+3.004
+],
+"GLOS_GLOSY_02": [
+"glos_glosy_02.mp3",
+4.989
+],
+"GLOS_GLOSY_03": [
+"glos_glosy_03.mp3",
+3.03
+],
+"GLOS_GLOSY_04": [
+"glos_glosy_04.mp3",
+1.646
+],
+"GLOS_GLOSY_05": [
+"glos_glosy_05.mp3",
+3.03
+],
+"GLOS_PODROZ_01": [
+"glos_podroz_01.mp3",
+2.586
+],
+"MYSL_ANOMALIA_01": [
+"mysl_anomalia_01.mp3",
+3.004
+],
+"MYSL_PODROZ_01": [
+"mysl_podroz_01.mp3",
+3.161
+],
+"MYSL_PODROZ_02": [
+"mysl_podroz_02.mp3",
+4.206
+],
+"MYSL_PRZETRWANIE_01": [
+"mysl_przetrwanie_01.mp3",
+4.441
+],
+"MYSL_PRZETRWANIE_02": [
+"mysl_przetrwanie_02.mp3",
+5.878
+],
+"STRAZ_FINAL_01": [
+"straz_final_01.mp3",
+2.351
+],
+"STRAZ_FINAL_02": [
+"straz_final_02.mp3",
+5.721
+],
+"STRAZ_FINAL_03": [
+"straz_final_03.mp3",
+4.049
+],
+"SZEF_KARCZMA_01": [
+"szef_karczma_01.mp3",
+6.191
+],
+"SZEF_KARCZMA_02": [
+"szef_karczma_02.mp3",
+8.908
+],
+"SZEF_KARCZMA_03": [
+"szef_karczma_03.mp3",
+3.082
+],
+"SZEF_KARCZMA_04": [
+"szef_karczma_04.mp3",
+3.709
+],
+"SZEF_PODROZ_01": [
+"szef_podroz_01.mp3",
+3.971
+],
+"SZEF_WYJAZD_01": [
+"szef_wyjazd_01.mp3",
+2.926
+]
+};

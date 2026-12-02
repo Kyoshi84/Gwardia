@@ -8,19 +8,31 @@
   // show a line; resolves when it is gone. o: {dur, prio, mumble, cls}
   // ---------------- recorded voice-over (voice/<ID>.mp3|ogg|wav next to index.html) ----------------
   const VO = G.vo = { have: {}, file: {}, ext: null, playing: new Set() };
+  // the list of recordings comes with the game (G.VOICE, written at build time): no searching the server
+  // with hundreds of requests, which on a real connection timed out and left the game silent.
+  // Lengths are refined from the file itself the first time a line plays.
   VO.probe = function () {
-    const ids = Object.values(G.LINES || {}); if (!ids.length) return Promise.resolve(0);
-    const test = (id, ext) => new Promise(res => { const a = new Audio(); let done = false; const fin = ok => { if (done) return; done = true; res(ok ? a.duration : 0); }; a.preload = 'metadata'; a.onloadedmetadata = () => fin(true); a.onerror = () => fin(false); setTimeout(() => fin(false), 4000); a.src = 'voice/' + id.toLowerCase() + '.' + ext; });
-    const testAny = (id, ext) => test(id, ext).then(d => d ? [d, id.toLowerCase()] : test2(id, ext));
-    const test2 = (id, ext) => new Promise(res => { const a = new Audio(); let done = false; const fin = ok => { if (done) return; done = true; res(ok ? [a.duration, id] : [0, id]); }; a.preload = 'metadata'; a.onloadedmetadata = () => fin(true); a.onerror = () => fin(false); setTimeout(() => fin(false), 4000); a.src = 'voice/' + id + '.' + ext; });
-    const scan = async (ext) => { const r = await Promise.all(ids.map(id => test(id, ext).then(d => [id, d]))); let n = 0; for (const [id, d] of r) if (d > 0) { VO.have[id] = d; n++; } return n; };
-    // all formats at once; the one with the most files wins
-    return Promise.all(['mp3', 'ogg', 'wav'].map(ext => { const before = {}; return Promise.all(ids.map(id => testAny(id, ext).then(([d, f]) => [id, d, f]))).then(r => ({ ext, r: r.filter(x => x[1] > 0) })); })).then(all => { all.sort((a, b) => b.r.length - a.r.length); const best = all[0]; if (!best.r.length) return 0; VO.ext = best.ext; for (const [id, d, f] of best.r) { VO.have[id] = d; VO.file[id] = f; } return best.r.length; });
+    const man = G.VOICE || {}, ids = Object.keys(man);
+    for (const id of ids) { VO.file[id] = man[id][0]; VO.have[id] = man[id][1] || 2.5; }
+    if (ids.length) return Promise.resolve(ids.length);
+    // no list (e.g. files added without rebuilding): check the lines one by one, a few at a time, mp3 only
+    const all = Object.values(G.LINES || {}); let next = 0, n = 0;
+    const test = (f) => new Promise(res => { const a = new Audio(); let done = false; const fin = d => { if (done) return; done = true; a.removeAttribute('src'); a.load(); res(d); }; a.preload = 'metadata'; a.onloadedmetadata = () => fin(a.duration); a.onerror = () => fin(0); setTimeout(() => fin(0), 15000); a.src = 'voice/' + f; });
+    const worker = async () => { while (next < all.length) { const id = all[next++]; for (const f of [id.toLowerCase() + '.mp3', id + '.mp3']) { const d = await test(f); if (d > 0) { VO.file[id] = f; VO.have[id] = d; n++; break; } } } };
+    return Promise.all([0, 1, 2, 3].map(worker)).then(() => n);
+  };
+  // warm the browser cache in story order (3 at a time) so lines start on time over the network
+  VO.prefetch = function () {
+    if (location.protocol === 'file:' || !window.fetch) return;
+    const q = Object.values(G.LINES || {}).filter((id, i, arr) => VO.file[id] && arr.indexOf(id) === i); let k = 0;
+    const w = async () => { while (k < q.length) { const f = VO.file[q[k++]]; try { await (await fetch('voice/' + f)).blob(); } catch (e) { } } };
+    for (let i = 0; i < 3; i++) w();
   };
   VO.idOf = (text, o) => (o && o.id) || (G.LINES || {})[text];
   VO.hasText = text => { const id = VO.idOf(text); return !!(id && VO.have[id]); };
   VO.play = function (id, vol = 1) {
-    const a = new Audio('voice/' + (VO.file[id] || id) + '.' + VO.ext); a.volume = clamp(G.set.vol * vol, 0, 1);
+    const a = new Audio('voice/' + (VO.file[id] || id.toLowerCase() + '.mp3')); a.volume = clamp(G.set.vol * vol, 0, 1);
+    a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration) && a.duration > 0) VO.have[id] = a.duration; });
     VO.playing.add(a); a.onended = () => VO.playing.delete(a); a.play().catch(() => VO.playing.delete(a));
     return a;
   };
