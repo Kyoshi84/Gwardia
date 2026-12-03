@@ -413,16 +413,17 @@
     if (DIR.encounter === 'stand' || DIR.encounter === 'creep') {
       DIR.encT += dt; const d = M.distTo(Pl.pos);
       if (DIR.encT > 4 && DIR.encounter === 'stand') { DIR.encounter = 'creep'; M.state = 'creep'; M.target = Pl.pos; A.play('growl', { pos: M.pos.clone().setY(2.5), vol: 1 }); }
-      if (M.lookedAt(0.93) && torch > 0.4 && d < 8.5) { repel(); DIR.encounter = 'done'; G.say('b', 'Precz! PRECZ! ...Poszło. Na razie poszło.', { prio: 1 }); DIR.menace = 0.35; }
-      else if (d < 1.6 && DIR.encounter === 'creep') { S.death('dark'); return; }
+      if (M.lookedAt(0.9) && torch > 0.4 && d < 3.5) { repel(); DIR.encounter = 'done'; G.say('b', 'Precz! PRECZ! ...Poszło. Na razie poszło.', { prio: 1 }); DIR.menace = 0.35; }
+      else if (d < 1.3 && DIR.encounter === 'creep') { S.death('dark'); return; }
       else if (torch < 0.2 && DIR.encT > 3) { DIR.encounter = 'charge'; startCharge(true); }
     }
     // ---- charges ----
     if (DIR.charge) {
       const c = DIR.charge; c.t += dt; const d = M.distTo(Pl.pos);
       if (c.t > c.wait && M.state === 'stand') { M.state = 'run'; M.target = Pl.pos; M.runSpeed = 7.5; A.play('screech', { pos: M.pos.clone().setY(2.4), vol: 1.2 }); }
-      if (M.state === 'run' && M.lookedAt(0.9) && torch > 0.4 && d < 9) { repel(); DIR.charge = null; DIR.menace = 0.5; G.say('b', pick(['Wynoś się! Ogień! Masz ogień!', 'Nie dziś! NIE DZIŚ!', 'A masz! I jeszcze raz!']), { prio: 1 }); Pl.torch.fuel = Math.max(0.05, Pl.torch.fuel - 0.1); }
-      else if (M.state === 'run' && d < 1.5) { S.death(torch < 0.3 ? 'dark' : (dW > 12 ? 'far' : 'late')); return; }
+      if (M.state === 'run') M.runSpeed = d > 6 ? 7.5 : 2.3;   // last metres: slow, deliberate steps toward the light
+      if (M.state === 'run' && M.lookedAt(0.88) && torch > 0.4 && d < 3.5) { repel(); DIR.charge = null; DIR.menace = 0.5; G.say('b', pick(['Wynoś się! Ogień! Masz ogień!', 'Nie dziś! NIE DZIŚ!', 'A masz! I jeszcze raz!']), { prio: 1 }); Pl.torch.fuel = Math.max(0.05, Pl.torch.fuel - 0.1); }
+      else if (M.state === 'run' && d < 1.2) { S.death(torch < 0.3 ? 'dark' : (dW > 12 ? 'far' : 'late')); return; }
       else if (c.t > 14) { M.vanish(0.5); DIR.charge = null; }
       return;
     }
@@ -447,7 +448,7 @@
         if (M.lookedAt(0.95)) { M.seenT += dt; if (M.state === 'creep') { M.state = 'stand'; M.target = null; } }
         else if (m > 0.6 && M.state === 'stand' && M.lifeT > 2) { M.state = 'creep'; M.target = Pl.pos; }
         if (M.seenT > 0.25 && !M.saidScared) { M.saidScared = true; if (Math.random() < 0.6) G.say('b', scaredLines(), { prio: 1 }); G.fx.pulse = 1; }
-        if (M.seenT > 1.3 || (torch > 0.4 && d < 7) || M.lifeT > 18) { M.vanish(M.seenT > 1.3 ? 0.35 : 0.8); M.saidScared = false; }
+        if (M.seenT > 2.2 || (torch > 0.4 && d < 3.5) || M.lifeT > 18) { M.vanish(M.seenT > 2.2 ? 0.35 : 0.8); M.saidScared = false; }
         if (M.state === 'creep' && d < 3.5) startCharge(true);
       }
     }

@@ -78,6 +78,11 @@
         if (gate) gate.userData.torches.forEach(t => { const f = 0.85 + Math.random() * 0.3; t.userData.pl.intensity = 1.6 * f; t.userData.fl.scale.set(0.3, 0.6 * f, 1); });
         if (Math.random() < dt * 1.5) A.play('creak' + ((Math.random() * 5) | 0), { follow: W.body, off: new V3(0, 1, 2), vol: 0.4 });
         // ---- attacks ----
+        // looking back for too long: it leaps at you from the front, over the horse
+        const back = G.camera.getWorldDirection(new V3()).dot(new V3(Math.sin(W.yaw), 0, Math.cos(W.yaw))) < -0.25;
+        C.lookBack = back && !C.jump ? (C.lookBack || 0) + dt : Math.max(0, (C.lookBack || 0) - dt * 2);
+        if (!C.jump && C.lookBack > 3.2 && (C.jumps || 0) < 2 && G.time > (C.jumpCd || 0) && p > 0.08 && p < 0.85) startJump(C);
+        if (C.jump) { runJump(C, dt); return; }
         if (!C.done && !C.attack && G.time > C.next && p < 0.8) startAttack(C);
         if (C.attack) runAttack(C, dt);
         if (!C.done && (C.n >= 6 || p >= 0.8) && !C.attack) { C.done = true; finalWatch(sEnd); }
@@ -122,7 +127,7 @@
       G.fx.fear = 1;
     }
     const torch = Pl.torchLight();
-    if (M.lookedAt(0.88) && torch > 0.4 && dSeat < 9 && a.phase !== 'repelled') {
+    if (M.lookedAt(0.88) && torch > 0.4 && dSeat < 4.5 && a.phase !== 'repelled') {
       a.phase = 'repelled'; S.repel(); M.state = 'recoil'; M.t = 0;
       G.say('b', pick(['Ognia chcesz?! MASZ OGNIA!', 'Precz od mojego wozu!', 'Nie dziś, bydlaku! Nie dziś!', 'Jeszcze raz! No chodź! ...Nie, nie chodź.']), { prio: 1 });
       a.fall = 0;
@@ -130,6 +135,55 @@
     if (a.phase === 'repelled') { a.fall = (a.fall || 0) + dt; M.pos.addScaledVector(new V3(Math.sin(W.yaw), 0, Math.cos(W.yaw)), (W.speed - 6) * dt); if (a.fall > 1.5) { M.hide(); C.attack = null; C.next = G.time + rnd(5, 8); } return; }
     if (a.grab > 2.8) { S.death('chase'); return; }
     if (a.t > 16) { M.vanish(0.4); C.attack = null; C.next = G.time + 4; }
+  }
+  // ---- jump scare: from ~7 m ahead of the horse, an arc over its back, face to face with Borubar ----
+  function startJump(C) {
+    const M = G.monster, A = G.audio;
+    if (C.attack) { C.attack = null; }
+    C.jumps = (C.jumps || 0) + 1; C.lookBack = 0;
+    C.jump = { t: 0, hit: false };
+    const W = G.wagon;
+    M.appear(W.front.localToWorld(new V3(0, 0, 10)), G.camera.position, 'lunge', 0.05); M.op = 1; M.target = null; M.face = G.camera.position;
+    A.play('growl', { follow: W.front, off: new V3(0, 1.5, 9), vol: 1.6 });
+  }
+  function runJump(C, dt) {
+    const M = G.monster, W = G.wagon, Pl = G.player, A = G.audio, J = C.jump;
+    J.t += dt;
+    const T = 0.75;                                  // flight time
+    const cam = G.camera.position;
+    const start = W.front.localToWorld(new V3(0, 0, 10));
+    const camLocal = W.front.worldToLocal(cam.clone());
+    const end = W.front.localToWorld(new V3(camLocal.x, 0, camLocal.z + 1.15));
+    const u = clamp(J.t / T, 0, 1);
+    const pos = start.clone().lerp(end, u * u * (3 - 2 * u));
+    const endY = cam.y - 2.0;                        // crouched in the lunge, its face ends level with Borubar's eyes
+    pos.y = lerp(0, endY, u) + Math.sin(u * Math.PI) * 2.9;   // high enough to clear the horse's back
+    if (!J.gone) { M.pos.copy(pos); M.obj.position.copy(pos); M.yaw = Math.atan2(cam.x - pos.x, cam.z - pos.z); if (!J.hit) { M.state = 'lunge'; M.t = Math.max(M.t, 0.3); } }
+    if (J.t > 0.05 && !J.screech) { J.screech = true; A.play('screech', { vol: 1.7 }); A.play('sting', { vol: 0.6 }); }
+    // the head snaps forward – reflex
+    Pl.lookEnabled = false;
+    // ...and the eyes follow it over the horse into its face
+    const fp = M.B.head.getWorldPosition(new V3()); const dv = fp.sub(cam);
+    const tgtYaw = Math.atan2(dv.x, dv.z) - Pl.seatYaw(), tgtPitch = Math.atan2(dv.y, Math.hypot(dv.x, dv.z));
+    Pl.yaw += angDiff(Pl.yaw, J.t < 0.25 ? 0 : tgtYaw) * Math.min(1, dt * 10); Pl.pitch = damp(Pl.pitch, J.gone ? 0 : clamp(tgtPitch, -0.6, 0.9), 10, dt);
+    G.fx.fear = 1;
+    if (u >= 1 && !J.hit) {
+      J.hit = true; J.hitT = J.t;
+      A.play('bang', { vol: 1.1, rate: 1.4 }); G.fx.white = 0.35; G.fx.pulse = 1; W.shake = 1.6; Pl.rollExtra = 0.12;
+      setTimeout(() => { G.fx.white = 0; }, 90);
+    }
+    if (J.hit && J.t - J.hitT > 0.55 && !J.gone) {
+      J.gone = true; S.repel(); M.state = 'recoil'; M.t = 0;      // the torch flares, it is thrown off the wagon
+      J.off = W.front.worldToLocal(M.pos.clone()); J.side = Math.random() < 0.5 ? -1 : 1;
+    }
+    if (J.gone) { // tumbles off to the side, keeping pace with the wagon so it never slides through Borubar
+      J.off.x += J.side * dt * 5.5; J.off.y = Math.max(0, J.off.y - dt * 4); J.off.z -= dt * 1.5;
+      M.pos.copy(W.front.localToWorld(J.off.clone())); M.obj.position.copy(M.pos);
+    }
+    if (J.gone && J.t - J.hitT > 1.4) {
+      M.hide(); Pl.lookEnabled = true; Pl.rollExtra = 0; W.shake = 0.25;
+      C.jump = null; C.jumpCd = G.time + 15; C.next = Math.max(C.next, G.time + 6);
+    }
   }
   function finalWatch(sEnd) {
     // it stops at the tree line and watches you leave
