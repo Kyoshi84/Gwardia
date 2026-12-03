@@ -313,3 +313,12 @@
 .bmc-float:focus-visible{outline:2px solid #e9dfc7;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.bmc-float,.bmc-float .bmc-tx{transition:none}}
 @media print{.bmc-float{display:none}}
+
+/* ---------- Zdjęcia powiększane (PhotoSwipe) ---------- */
+a.zoom{display:block;cursor:zoom-in;color:inherit;text-decoration:none;}
+a.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.gallery figure a.zoom{width:100%;height:100%;}
+.hcard a.zoom{width:128px;margin:0 auto 12px;}
+.hcard a.zoom .portrait{margin:0;}
+.event-banner a.zoom{height:100%;}
+.sword-imgs figure a.zoom{display:block;}
