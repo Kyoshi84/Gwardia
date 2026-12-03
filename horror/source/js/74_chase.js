@@ -171,6 +171,8 @@
       J.hit = true; J.hitT = J.t;
       A.play('bang', { vol: 1.1, rate: 1.4 }); G.fx.white = 0.35; G.fx.pulse = 1; W.shake = 1.6; Pl.rollExtra = 0.12;
       setTimeout(() => { G.fx.white = 0; }, 90);
+      C.jump = null; S.death('jump');                   // it got him
+      return;
     }
     if (J.hit && J.t - J.hitT > 0.55 && !J.gone) {
       J.gone = true; S.repel(); M.state = 'recoil'; M.t = 0;      // the torch flares, it is thrown off the wagon
@@ -236,6 +238,7 @@
     dark: 'Bez ognia nie masz szans. Pilnuj pochodni: przytrzymaj F, żeby skrzesać ogień; zapasowe pochodnie są w skrzynce przy koźle.',
     late: 'Gdy słyszysz klikanie i warczenie – odwróć się w stronę dźwięku i patrz na to z zapaloną pochodnią.',
     chase: 'W pościgu nadbiega z boku i od tyłu. Odwróć głowę i spójrz na nie z ogniem w ręku. W – popędź konia.',
+    jump: 'Nie oglądaj się za długo do tyłu – kto patrzy za siebie, ten nie widzi, co czeka przed koniem.',
   };
   S.death = function (cause) {
     if (S.stage === 'death') return;
