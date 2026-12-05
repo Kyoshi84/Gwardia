@@ -1,11 +1,12 @@
 'use strict';
-/* Ranking Obrony Carroburga — połączenie z bazą Supabase (REST API).
+/* Ranking Obrony Carroburga — Cloudflare Worker + D1 (cfg.api) albo zapasowo Supabase (REST API).
    Kolejność: więcej pokonanych → więcej zachowanego zdrowia → krótszy czas gry.
    Do rankingu można się wpisać tylko po ocaleniu Carroburga. */
 const Ranking = (() => {
   const cfg = window.RANKING_CONFIG || {};
-  const enabled = !!(cfg.url && cfg.key);
-  const base = enabled ? `${cfg.url.replace(/\/$/, '')}/rest/v1/${cfg.table || 'ranking'}` : '';
+  const api = cfg.api ? cfg.api.replace(/\/$/, '') : '';
+  const enabled = !!(api || (cfg.url && cfg.key));
+  const base = !api && enabled ? `${cfg.url.replace(/\/$/, '')}/rest/v1/${cfg.table || 'ranking'}` : '';
   const headers = () => ({ apikey: cfg.key, 'Content-Type': 'application/json' });
   const ORDER = 'kills.desc,hp.desc,time_s.asc,created_at.asc';
   const FIELDS = 'id,name,kills,breached,hp,time_s,created_at';
@@ -27,11 +28,17 @@ const Ranking = (() => {
   /** Najlepsze wyniki. */
   async function top(limit = cfg.limit || 20) {
     if (!enabled) throw new Error('Ranking nie jest skonfigurowany');
+    if (api) return request(`${api}/top?limit=${limit | 0}`);
     return request(`${base}?select=${FIELDS}&order=${ORDER}&limit=${limit}`, { headers: headers() });
   }
 
   /** Miejsce wyniku w rankingu (1 = najlepszy). */
   async function placeOf(entry) {
+    if (api) {
+      const q = `kills=${entry.kills | 0}&hp=${entry.hp | 0}&time_s=${entry.time_s | 0}`;
+      const res = await request(`${api}/place?${q}`);
+      return res && Number.isFinite(res.place) ? res.place : null;
+    }
     // liczymy wpisy lepsze od danego: więcej ubitych, albo tyle samo i więcej HP, albo tyle samo i krócej
     const f = `or=(kills.gt.${entry.kills},and(kills.eq.${entry.kills},hp.gt.${entry.hp}),and(kills.eq.${entry.kills},hp.eq.${entry.hp},time_s.lt.${entry.time_s}))`;
     const res = await fetch(`${base}?select=id&${f}`, { headers: Object.assign(headers(), { Prefer: 'count=exact', Range: '0-0' }) });
@@ -48,6 +55,13 @@ const Ranking = (() => {
       kills: entry.kills | 0, breached: entry.breached | 0,
       hp: entry.hp | 0, time_s: entry.time_s | 0,
     };
+    if (api) {
+      return request(`${api}/submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    }
     const rows = await request(`${base}?select=${FIELDS}`, {
       method: 'POST',
       headers: Object.assign(headers(), { Prefer: 'return=representation' }),
