@@ -4,7 +4,7 @@ Zastępuje bazę Supabase. Baza D1 `carroburg-ranking` (id `dc8d43c6-a389-4bea-8
 
 ## Uruchomienie
 
-1. **Przeniesienie wyników z Supabase**
+1. **Przeniesienie wyników z Supabase** — ✅ zrobione 5.12.2026 z kopii z 28.11.2026 (32 wpisy). Jeśli po 28.11 pojawiły się nowe wyniki, dograj je tak:
    Supabase → Table Editor → `ranking` → Export → CSV. Potem:
    ```
    node tools/csv-to-sql.mjs ranking_rows.csv > import.sql
@@ -26,4 +26,4 @@ Zastępuje bazę Supabase. Baza D1 `carroburg-ranking` (id `dc8d43c6-a389-4bea-8
 - `GET /place?kills=&hp=&time_s=` — miejsce wyniku
 - `POST /submit` — `{name, kills, breached, hp, time_s}`
 
-Zabezpieczenia: zapis tylko ze stron z `ALLOWED_ORIGINS` (wrangler.toml), walidacja wartości, czas gry ≥ 10 s, maks. 5 zapisów z jednego IP na 10 minut (IP przechowywane tylko jako skrót SHA-256).
+Zabezpieczenia: zapis tylko ze stron z `ALLOWED_ORIGINS` (wrangler.toml), walidacja wartości, kills + breached = 396, HP 1–100, czas 180–7200 s (jak w Supabase), maks. 5 zapisów z jednego IP na 10 minut (IP przechowywane tylko jako skrót SHA-256).

@@ -8,9 +8,12 @@
 const FIELDS = 'id, name, kills, breached, hp, time_s, created_at';
 const ORDER = 'kills DESC, hp DESC, time_s ASC, created_at ASC';
 
-// Granice zdrowego rozsądku — wyniki spoza nich są odrzucane.
-const LIMITS = { kills: 100000, breached: 10000, hp: 100000, time_s: 24 * 3600 };
-const MIN_TIME_S = 10;              // nikt nie ocali miasta w 10 sekund
+// Te same reguły co w dawnej tabeli Supabase:
+// kills + breached = 396 (wszyscy wrogowie gry), HP 1–100, czas 3 min – 2 h.
+const TOTAL_ENEMIES = 396;
+const LIMITS = { kills: TOTAL_ENEMIES, breached: TOTAL_ENEMIES, hp: 100, time_s: 7200 };
+const MIN_HP = 1;
+const MIN_TIME_S = 180;
 const RATE_WINDOW_MIN = 10;         // okno limitu zapisów
 const RATE_MAX = 5;                 // maks. zapisów z jednego IP w oknie
 
@@ -68,7 +71,9 @@ export default {
           if (!Number.isInteger(v) || v < 0 || v > LIMITS[f]) return json({ message: `Błędna wartość: ${f}` }, 400);
           entry[f] = v;
         }
-        if (entry.time_s < MIN_TIME_S) return json({ message: 'Nieprawdopodobny wynik' }, 400);
+        if (entry.time_s < MIN_TIME_S || entry.hp < MIN_HP || entry.kills + entry.breached !== TOTAL_ENEMIES) {
+          return json({ message: 'Nieprawdopodobny wynik' }, 400);
+        }
 
         const ipHash = await sha256((request.headers.get('CF-Connecting-IP') || 'unknown') + '|carroburg');
         const recent = await env.DB.prepare(
