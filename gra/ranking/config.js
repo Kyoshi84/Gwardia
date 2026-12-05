@@ -4,7 +4,7 @@
    url/key — Supabase (zapasowo, do czasu przenosin). Klucz „publishable” pozwala tylko czytać
          ranking i dopisywać wyniki (RLS). Nigdy nie wpisuj tu klucza secret. */
 window.RANKING_CONFIG = {
-  api: '',
+  api: 'https://carroburg-ranking.janmejor84.workers.dev',
   url: 'https://vvlwaxuxpwidejnvapkq.supabase.co',
   key: 'sb_publishable_BVRQ5ywySoYSb9AlQlDKJg_462ruMZF',
   table: 'ranking',
