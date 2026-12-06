@@ -71,5 +71,65 @@
     n.onclick=function(){cur=new Date(y,m+1,1);renderMonth();};
     [].slice.call(monthEl.querySelectorAll('[data-id]')).forEach(function(b){b.addEventListener('click',function(){goTo(b.dataset.id);});});
   }
+
+  // ===== Zgłoszenia =====
+  var API=list.dataset.api, dlg=document.getElementById('joinDlg');
+  var signups={}, apiOk=false;
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
+  function renderSignups(){
+    evs.forEach(function(e){
+      var box=e.el.querySelector('.ev-signups'); if(!box) return;
+      box.textContent='';
+      box.appendChild(el('h4',null,'Zgłoszeni Gwardziści'));
+      var arr=signups[e.id]||[];
+      if(apiOk){
+        if(arr.length){
+          var ul=el('ul','su-list');
+          arr.forEach(function(p){
+            var li=el('li','su-chip'+(p.kategoria==='Rekrut'?' rec':''),p.imie);
+            if(p.kategoria==='Rekrut') li.appendChild(el('small',null,'rekrut'));
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        } else box.appendChild(el('p','su-empty','Nikt się jeszcze nie zgłosił. Bądź pierwszy!'));
+      }
+      var b=el('button','su-join','Dołącz'); b.type='button'; b.addEventListener('click',function(){openJoin(e);});
+      box.appendChild(b);
+    });
+  }
+  function loadSignups(){
+    if(!API){renderSignups();return;}
+    fetch(API+'?action=list').then(function(r){return r.json();}).then(function(j){
+      if(j&&j.ok){signups=j.zgloszenia||{};apiOk=true;}
+    }).catch(function(){}).then(renderSignups);
+  }
+  var cur_ev=null, openedAt=0, form=document.getElementById('joinForm'), msg=document.getElementById('joinMsg'), go=document.getElementById('joinGo');
+  function openJoin(e){
+    cur_ev=e; openedAt=Date.now(); msg.textContent=''; msg.className='join-msg'; go.disabled=false;
+    document.getElementById('joinEv').textContent=e.name+' · '+e.text;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    var f=form.querySelector('input[name=kategoria]'); if(f) f.focus();
+  }
+  function closeJoin(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  if(dlg){
+    document.getElementById('joinClose').addEventListener('click',closeJoin);
+    dlg.addEventListener('click',function(ev){if(ev.target===dlg) closeJoin();});
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var fd=new FormData(form);
+      var body={event_id:cur_ev.id,event_name:cur_ev.name,imie:fd.get('imie'),nazwisko:fd.get('nazwisko'),kategoria:fd.get('kategoria'),
+        kontakt:fd.get('kontakt'),zgoda:fd.get('zgoda')==='on',hp:fd.get('hp'),t:Math.round((Date.now()-openedAt)/1000)};
+      go.disabled=true; msg.className='join-msg'; msg.textContent='Wysyłam…';
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+        .then(function(r){return r.json();}).then(function(j){
+          if(j&&j.ok){
+            if(!j.duplicate){(signups[cur_ev.id]=signups[cur_ev.id]||[]).push({imie:String(body.imie).trim(),kategoria:body.kategoria});apiOk=true;renderSignups();}
+            msg.className='join-msg ok'; msg.textContent=j.duplicate?'Jesteś już na liście tego wydarzenia.':'Dziękujemy, jesteś na liście! Kapitan odezwie się w razie pytań.';
+            form.reset(); setTimeout(closeJoin,2200);
+          } else {msg.className='join-msg err'; msg.textContent=(j&&j.error)||'Nie udało się wysłać zgłoszenia.'; go.disabled=false;}
+        }).catch(function(){msg.className='join-msg err';msg.textContent='Brak połączenia z serwerem zgłoszeń. Spróbuj później lub napisz do nas.';go.disabled=false;});
+    });
+  }
+  loadSignups();
   if(location.hash==='#miesiac') show('month');
 })();

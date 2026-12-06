@@ -75,7 +75,7 @@
       </div>
       <div class="cal-legend"><span class="lg st-gwardii">Wydarzenie Gwardii</span><span class="lg st-jedziemy">Jedziemy</span><span class="lg st-propozycja">Propozycja wyjazdu</span></div>
 
-      <div id="calList" class="timeline">
+      <div id="calList" class="timeline" data-api="https://script.google.com/macros/s/AKfycbyzaEoYr-sUce3XaKMPuE9GJj1coKuaVybqQkiOifmkys2hdhN_ZMQdHDz6BQln737hPQ/exec">
 <!--EV-START-->
 <article class="ev st-gwardii" id="biesiada-w-tlustym-prosiaku-2027" data-from="2027-01-23" data-to="2027-01-23" data-name="Biesiada w Tłustym Prosiaku" data-text="23 stycznia 2027" data-approx="0">
   <div class="ev-seal" aria-hidden="true"><b>23</b><span>STY</span></div>
@@ -136,6 +136,29 @@
     </div>
   </section>
 </div>
+
+<dialog id="joinDlg" class="join-dlg" aria-labelledby="joinTitle">
+  <form method="dialog" id="joinForm" autocomplete="on">
+    <button type="button" class="join-x" id="joinClose" aria-label="Zamknij">×</button>
+    <span class="eyebrow">Zgłoszenie</span>
+    <h3 id="joinTitle">Dołącz do wyjazdu</h3>
+    <p class="join-ev" id="joinEv"></p>
+    <fieldset class="join-cat"><legend>Kim jesteś?</legend>
+      <label><input type="radio" name="kategoria" value="Członek Gwardii" required> Członek Gwardii</label>
+      <label><input type="radio" name="kategoria" value="Rekrut"> Rekrut</label>
+    </fieldset>
+    <div class="join-row">
+      <label>Imię<input name="imie" required maxlength="40" autocomplete="given-name"></label>
+      <label>Nazwisko<input name="nazwisko" required maxlength="60" autocomplete="family-name"></label>
+    </div>
+    <label>Kontakt (e-mail lub link do profilu na Facebooku)<input name="kontakt" required maxlength="160" autocomplete="email"></label>
+    <div class="join-hp" aria-hidden="true"><label>Strona www<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+    <label class="join-consent"><input type="checkbox" name="zgoda" required> Zgadzam się na przetwarzanie podanych danych w celu organizacji wyjazdu. Publicznie widoczne będzie tylko moje imię.</label>
+    <p class="join-priv">Nazwisko i kontakt widzi wyłącznie Kapitan Gwardii. Dane usuwamy po wydarzeniu. Wycofanie zgody lub usunięcie zgłoszenia: unclekyoshi@gmail.com.</p>
+    <p class="join-msg" id="joinMsg" role="status" aria-live="polite"></p>
+    <button type="submit" class="join-go" id="joinGo">Zgłaszam się</button>
+  </form>
+</dialog>
 </main>
 
 
