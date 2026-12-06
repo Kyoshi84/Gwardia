@@ -24,7 +24,7 @@ def card(ev):
     img = ""
     if ev.get("grafika"):
         img = (f'<div class="ev-img"><img src="{e(ev["grafika"])}" alt="{e(ev.get("grafika_alt",ev["nazwa"]))}" '
-               f'loading="lazy" decoding="async" width="640" height="400"></div>')
+               f'loading="lazy" decoding="async" width="{1200 if ev.get("grafika_szeroka") else 640}" height="{628 if ev.get("grafika_szeroka") else 400}"></div>')
     meta = [f'<span class="ev-when">{e(range_text(ev))}' + (f', {e(ev["godzina"])}' if ev.get("godzina") else "") + '</span>']
     if ev.get("miejsce"): meta.append(f'<span class="ev-where">{e(ev["miejsce"])}</span>')
     if ev.get("koszt"): meta.append(f'<span class="ev-cost">Koszt: {e(ev["koszt"])}</span>')
@@ -34,7 +34,8 @@ def card(ev):
         more = f'<details class="ev-more"><summary>Czytaj więcej</summary>{paras}</details>'
     link = f'<a class="ev-link" href="{e(ev["link_fb"])}" target="_blank" rel="noopener">Wydarzenie na FB →</a>' if ev.get("link_fb") else ""
     credit = f'<small class="ev-credit">Grafika: {e(ev["grafika_autor"])}</small>' if ev.get("grafika_autor") else ""
-    return f'''<article class="ev st-{e(ev["status"])}" id="{e(ev["id"])}" data-from="{ev["od"]}" data-to="{ev["do"]}" data-name="{e(ev["nazwa"])}" data-text="{e(range_text(ev))}" data-approx="{1 if ev.get("przyblizona") else 0}">
+    wide = " wide" if ev.get("grafika_szeroka") else ""
+    return f'''<article class="ev st-{e(ev["status"])}{wide}" id="{e(ev["id"])}" data-from="{ev["od"]}" data-to="{ev["do"]}" data-name="{e(ev["nazwa"])}" data-text="{e(range_text(ev))}" data-approx="{1 if ev.get("przyblizona") else 0}">
   <div class="ev-seal" aria-hidden="true"><b>{seal_day}</b><span>{M_SHORT[a.month-1]}</span></div>
   <div class="ev-card">
     {img}

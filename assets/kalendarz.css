@@ -114,3 +114,8 @@
 .join-go{width:100%;background:var(--crimson);border:1px solid var(--crimson-bright);color:var(--parchment);font-family:var(--font-display);font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:13px;cursor:pointer}
 .join-go:disabled{opacity:.5;cursor:wait}
 @media (max-width:520px){.join-row{grid-template-columns:1fr}.join-dlg form{padding:22px 18px}}
+
+/* plakat szeroki: pokazany w całości nad opisem */
+.ev.wide .ev-card{grid-template-columns:1fr}
+.ev.wide .ev-img{min-height:0}
+.ev.wide .ev-img img{height:auto;aspect-ratio:1200/628}

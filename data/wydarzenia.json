@@ -75,12 +75,13 @@
       "godzina": "15:00",
       "miejsce": "Wolbórz",
       "link_fb": "https://www.facebook.com/events/2190039695268633/",
-      "grafika": "",
-      "grafika_alt": "",
-      "grafika_autor": "",
+      "grafika": "/assets/img/wydarzenia/krucze-pole-spor-o-ziemie-2027.webp",
+      "grafika_alt": "Plakat larpa Krucze Pole: Spór o Ziemię, Wolbórz, 3–5 czerwca 2027",
+      "grafika_autor": "organizator wydarzenia",
       "organizator": "RGFK i Jan Swirski",
       "status": "propozycja",
-      "opis": "Przygodowo-bitewny larp w Alternatywnym Renesansie, z naciskiem na immersję: jedna moderowana bitwa dziennie i liczne misje dla małych oddziałów. Bilety wkrótce."
+      "opis": "Przygodowo-bitewny larp w Alternatywnym Renesansie, z naciskiem na immersję: jedna moderowana bitwa dziennie i liczne misje dla małych oddziałów. Bilety wkrótce.",
+      "grafika_szeroka": true
     }
   ]
 }
