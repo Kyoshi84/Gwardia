@@ -87,6 +87,26 @@
       "status": "propozycja",
       "opis": "Przygodowo-bitewny larp w Alternatywnym Renesansie, z naciskiem na immersję: jedna moderowana bitwa dziennie i liczne misje dla małych oddziałów. Bilety wkrótce.",
       "grafika_szeroka": true
+    },
+    {
+      "id": "krigslive-xxii-2027",
+      "nazwa": "Krigslive XXII",
+      "od": "2027-05-05",
+      "do": "2027-05-09",
+      "godzina": "09:00",
+      "miejsce": "Vorbasse Marked (Vorbasse Markedsplads), Billund, Dania",
+      "link_fb": "https://www.facebook.com/events/2149142959316869/",
+      "grafika": "/assets/img/wydarzenia/krigslive-xxii-2027.webp",
+      "grafika_alt": "Plakat Krigslive XXII: herb z szkieletami w zbrojach i szyk pikinierów, 5–9 maja 2027, Vorbasse",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        628
+      ],
+      "organizator": "Krigslive",
+      "status": "propozycja",
+      "opis": "Duński larp o życiu żołnierza na wojnie, rozgrywany na rynku w Vorbasse w środkowej Jutlandii. Bilety i zapisy grup przez organizatora (krigslive.org)."
     }
   ]
 }
