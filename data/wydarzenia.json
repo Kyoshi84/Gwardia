@@ -51,6 +51,21 @@
       "organizator": "Organizatorzy larpa Kroniki Gostahof",
       "status": "jedziemy",
       "opis": "Wieloosobowy larp fabularny — jedno z flagowych wydarzeń w kalendarzu Gwardii."
+    },
+    {
+      "id": "wiosna-w-ponurym-swiecie-2027",
+      "nazwa": "Wiosna w Ponurym Świecie: Dlaczego w Kurtwallen nie wieje wiatr",
+      "od": "2027-05-27",
+      "do": "2027-05-29",
+      "godzina": "16:00",
+      "miejsce": "Raciborski Gród Średniowieczny, ul. Markowicka 13, Racibórz",
+      "link_fb": "https://www.facebook.com/events/1550469839746124/",
+      "grafika": "",
+      "grafika_alt": "",
+      "grafika_autor": "",
+      "organizator": "Łapa Niedźwiedzia, Jakub Miernecki i współorganizatorzy",
+      "status": "propozycja",
+      "opis": "Larp typu skirmish w uniwersum Warhammera Fantasy, w prowincji Nordland w roku 2530. Pełne wyżywienie. W Kurtwallen ustały wiatry magii, a miasteczko czeka na śmiałków."
     }
   ]
 }
