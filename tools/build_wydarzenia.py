@@ -24,7 +24,7 @@ def card(ev):
     img = ""
     if ev.get("grafika"):
         img = (f'<div class="ev-img"><img src="{e(ev["grafika"])}" alt="{e(ev.get("grafika_alt",ev["nazwa"]))}" '
-               f'loading="lazy" decoding="async" width="{1200 if ev.get("grafika_szeroka") else 640}" height="{628 if ev.get("grafika_szeroka") else 400}"></div>')
+               f'loading="lazy" decoding="async" width="{(ev.get("grafika_wymiary") or [1200,628])[0] if ev.get("grafika_szeroka") else 640}" height="{(ev.get("grafika_wymiary") or [1200,628])[1] if ev.get("grafika_szeroka") else 400}"></div>')
     meta = [f'<span class="ev-when">{e(range_text(ev))}' + (f', {e(ev["godzina"])}' if ev.get("godzina") else "") + '</span>']
     if ev.get("miejsce"): meta.append(f'<span class="ev-where">{e(ev["miejsce"])}</span>')
     if ev.get("koszt"): meta.append(f'<span class="ev-cost">Koszt: {e(ev["koszt"])}</span>')

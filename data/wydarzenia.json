@@ -60,12 +60,17 @@
       "godzina": "16:00",
       "miejsce": "Raciborski Gród Średniowieczny, ul. Markowicka 13, Racibórz",
       "link_fb": "https://www.facebook.com/events/1550469839746124/",
-      "grafika": "",
-      "grafika_alt": "",
-      "grafika_autor": "",
+      "grafika": "/assets/img/wydarzenia/wiosna-w-ponurym-swiecie-2027.webp",
+      "grafika_alt": "Grafika wydarzenia Wiosna w Ponurym Świecie: miasteczko Kurtwallen z drewnianą zabudową, mieszkańcy i kapłan na podeście",
+      "grafika_autor": "organizator wydarzenia",
       "organizator": "Łapa Niedźwiedzia, Jakub Miernecki i współorganizatorzy",
       "status": "propozycja",
-      "opis": "Larp typu skirmish w uniwersum Warhammera Fantasy, w prowincji Nordland w roku 2530. Pełne wyżywienie. W Kurtwallen ustały wiatry magii, a miasteczko czeka na śmiałków."
+      "opis": "Larp typu skirmish w uniwersum Warhammera Fantasy, w prowincji Nordland w roku 2530. Pełne wyżywienie. W Kurtwallen ustały wiatry magii, a miasteczko czeka na śmiałków.",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1024,
+        572
+      ]
     },
     {
       "id": "krucze-pole-spor-o-ziemie-2027",

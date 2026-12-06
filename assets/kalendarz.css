@@ -118,4 +118,4 @@
 /* plakat szeroki: pokazany w całości nad opisem */
 .ev.wide .ev-card{grid-template-columns:1fr}
 .ev.wide .ev-img{min-height:0}
-.ev.wide .ev-img img{height:auto;aspect-ratio:1200/628}
+.ev.wide .ev-img img{height:auto}
