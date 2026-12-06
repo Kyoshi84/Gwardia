@@ -107,6 +107,26 @@
       "organizator": "Krigslive",
       "status": "propozycja",
       "opis": "Duński larp o życiu żołnierza na wojnie, rozgrywany na rynku w Vorbasse w środkowej Jutlandii. Bilety i zapisy grup przez organizatora (krigslive.org)."
+    },
+    {
+      "id": "zle-sie-dzieje-w-sylvanii-2027",
+      "nazwa": "Źle się dzieje w Sylvanii: Mniejsze Zło – Rok Później",
+      "od": "2027-09-09",
+      "do": "2027-09-12",
+      "godzina": "19:00",
+      "miejsce": "Czyżowice, ul. Bełsznicka",
+      "link_fb": "https://www.facebook.com/events/1561689595980059/",
+      "grafika": "/assets/img/wydarzenia/zle-sie-dzieje-w-sylvanii-2027.webp",
+      "grafika_alt": "Plakat larpa Źle się dzieje w Sylvanii: Mniejsze Zło – Rok Później: brama miasteczka Gresit we mgle",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        480
+      ],
+      "organizator": "Paweł Czop, Mirella Wiszniewska i Komtur Von Trautenar",
+      "status": "propozycja",
+      "opis": "Fanowska gra terenowa 24h w uniwersum Warhammer Fantasy, dla dorosłych: ciąg dalszy historii z miasteczka Gresit w Sylvanii. Wyżywienie w cenie wejściówki, nocleg na terenie gry lub na polu namiotowym."
     }
   ]
 }
