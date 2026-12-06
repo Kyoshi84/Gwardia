@@ -127,6 +127,26 @@
       "organizator": "Paweł Czop, Mirella Wiszniewska i Komtur Von Trautenar",
       "status": "propozycja",
       "opis": "Fanowska gra terenowa 24h w uniwersum Warhammer Fantasy, dla dorosłych: ciąg dalszy historii z miasteczka Gresit w Sylvanii. Wyżywienie w cenie wejściówki, nocleg na terenie gry lub na polu namiotowym."
+    },
+    {
+      "id": "opowiesci-pogranicza-silberwald-2027",
+      "nazwa": "Opowieści Pogranicza: Pewnego Razu w Silberwaldzie",
+      "od": "2027-07-22",
+      "do": "2027-07-25",
+      "godzina": "18:00",
+      "miejsce": "Ranczo Kocieczyn, Szczecno 196B, 26-015 Szczecno (Pierzchnica)",
+      "link_fb": "https://www.facebook.com/events/1117715467593014/",
+      "grafika": "/assets/img/wydarzenia/pewnego-razu-w-silberwaldzie-2027.webp",
+      "grafika_alt": "Plakat larpa Opowieści Pogranicza: Pewnego Razu w Silberwaldzie, 22–25 lipca, Kocieczyn",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        615
+      ],
+      "organizator": "Larpy Denatur",
+      "status": "propozycja",
+      "opis": "Larp w klimacie pogranicza: rok po wybuchu Silberwaldu dwaj legendarni rywale i ich poplecznicy znów gromadzą się pod chorągwiami. Zapisy i szczegóły wkrótce."
     }
   ]
 }
