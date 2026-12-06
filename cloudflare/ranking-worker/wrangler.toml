@@ -1,0 +1,12 @@
+name = "carroburg-ranking"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Strony, które mogą korzystać z API (CORS). Lokalny podgląd też jest dopuszczony.
+[vars]
+ALLOWED_ORIGINS = "https://szkarlatnagwardia.pl,https://www.szkarlatnagwardia.pl,http://localhost:8000,http://127.0.0.1:8000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "carroburg-ranking"
+database_id = "dc8d43c6-a389-4bea-8a6a-cddb1854941c"
