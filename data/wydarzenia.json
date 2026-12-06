@@ -1,0 +1,56 @@
+{
+  "wydarzenia": [
+    {
+      "id": "biesiada-w-tlustym-prosiaku-2027",
+      "nazwa": "Biesiada w Tłustym Prosiaku",
+      "od": "2027-01-23",
+      "do": "2027-01-23",
+      "godzina": "18:00",
+      "miejsce": "Południk 2.0 — Tłusty Prosiak",
+      "link_fb": "https://fb.me/e/4lnhoZ6XG",
+      "grafika": "/assets/img/piwa-carroburskie.webp",
+      "grafika_alt": "Carroburskie piwa na stole",
+      "grafika_autor": "",
+      "organizator": "Szkarłatna Gwardia z Carroburga",
+      "status": "gwardii",
+      "koszt": "90 PLN — zwrotny w kateringu",
+      "opis": "Tłusty Prosiak ponownie zaprasza na biesiadę! Wracamy do Południka 2.0, by po raz drugi spotkać się w świecie Warhammera Fantasy.",
+      "opis_dlugi": [
+        "Pamiętacie jeszcze ostatnią biesiadę? Jadło, trunki, osobliwe towarzystwo i atmosfera, w której nawet najspokojniejszy wieczór mógł zmienić się w początek wielkich kłopotów? No to mamy dla Was dobre wieści!",
+        "Tłusty Prosiak ponownie zaprasza na biesiadę! Wracamy do Południka 2.0, by po raz drugi spotkać się w świecie Warhammera Fantasy. Znów będzie okazja, by wcielić się w swoją postać, spotkać znajomych, zawrzeć nowe znajomości, snuć intrygi i sprawdzić, dokąd zaprowadzą nas podejmowane decyzje.",
+        "Bo przecież nie samym mieczem człowiek żyje. Czasem trzeba usiąść przy stole, wznieść kufel i przekonać się, co knują pozostali goście. A skoro mowa o kłopotach… niektóre przyjdą do nas jeszcze przed końcem wieczoru.",
+        "<strong>Kiedy:</strong> 23 stycznia 2027 r.<br><strong>Godzina:</strong> 18:00<br><strong>Gdzie:</strong> Południk 2.0 — Tłusty Prosiak<br><strong>Koszt:</strong> 90 PLN — zwrotny w kateringu, alkohol do zamówienia we własnym zakresie (można wcześniej)",
+        "Biesiada w Tłustym Prosiaku powraca. Karczmarz zapewnia, że każdy gość będzie mile widziany i otrzyma należną mu gościnę. A to, czy wyjdzie z karczmy w jednym kawałku… cóż, to już zupełnie inna historia.",
+        "<em>Do zobaczenia przy stole!</em>"
+      ]
+    },
+    {
+      "id": "zebranie-walne-2027",
+      "nazwa": "Zebranie Walne Gwardii",
+      "od": "2027-02-01",
+      "do": "2027-02-28",
+      "data_tekst": "Luty 2027",
+      "przyblizona": true,
+      "miejsce": "",
+      "link_fb": "",
+      "grafika": "/assets/img/plakat-zebrania-gwardii.webp",
+      "grafika_alt": "Plakat Zebrania Gwardii",
+      "organizator": "Szkarłatna Gwardia z Carroburga",
+      "status": "gwardii",
+      "opis": "Coroczne spotkanie organizacyjne całego oddziału. Szczegóły wkrótce."
+    },
+    {
+      "id": "kroniki-gostahof-6",
+      "nazwa": "Kroniki Gostahof 6",
+      "od": "2027-04-15",
+      "do": "2027-04-18",
+      "miejsce": "Gostahof",
+      "link_fb": "https://www.facebook.com/events/1053313267441447/",
+      "grafika": "/assets/img/szarza-w-lesie.webp",
+      "grafika_alt": "Gwardziści w szarży w lesie",
+      "organizator": "Organizatorzy larpa Kroniki Gostahof",
+      "status": "jedziemy",
+      "opis": "Wieloosobowy larp fabularny — jedno z flagowych wydarzeń w kalendarzu Gwardii."
+    }
+  ]
+}
