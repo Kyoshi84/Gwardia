@@ -188,6 +188,26 @@
       "organizator": "Hubert Mroziński, Hubert Kwatek i Ewelina Cieśla",
       "status": "propozycja",
       "opis": "Druga edycja larpa skirmishowego „La Cinquedea”. Więcej szczegółów wkrótce."
+    },
+    {
+      "id": "zla-ziemia-2027",
+      "nazwa": "Zła Ziemia – Larp",
+      "od": "2027-09-03",
+      "do": "2027-09-05",
+      "godzina": "10:00",
+      "miejsce": "Wolbórz",
+      "link_fb": "https://www.facebook.com/events/2416832768836100/",
+      "grafika": "/assets/img/wydarzenia/zla-ziemia-2027.webp",
+      "grafika_alt": "Plakat larpa Zła Ziemia, Wolbórz, 3–5.09.2027",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        628
+      ],
+      "organizator": "Cezary Cichoniec, Tomasz Kańka i współorganizatorzy",
+      "status": "propozycja",
+      "opis": "Dwudniowy larp gamistyczno-symulacjonistyczny o charakterze skirmishowym, inspirowany światem Warhammer Fantasy: intensywna gra terenowa i rywalizacja dwóch stronnictw przez misje bojowe."
     }
   ]
 }
