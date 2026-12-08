@@ -168,6 +168,26 @@
       "organizator": "Zaklęty Dwór, MDK Łazienkowska i Stowarzyszenie Animatsuri",
       "status": "polecamy",
       "opis": "Wystawa inspirowana larpami, czyli grami fabularnymi odgrywanymi na żywo. Wernisaż 17 grudnia o 19:00, wystawa czynna do 7 stycznia 2027."
+    },
+    {
+      "id": "la-cinquedea-przelecz-2027",
+      "nazwa": "Larp La Cinquedea: Przełęcz",
+      "od": "2027-05-27",
+      "do": "2027-05-30",
+      "godzina": "18:00",
+      "miejsce": "Niegowonice, Kamieniołom (gmina Łazy)",
+      "link_fb": "https://www.facebook.com/events/984169014652279/",
+      "grafika": "/assets/img/wydarzenia/la-cinquedea-przelecz-2027.webp",
+      "grafika_alt": "Plakat larpa La Cinquedea: Przełęcz, 27–30.05.2027: herb z mieczem i datą 2027",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        600
+      ],
+      "organizator": "Hubert Mroziński, Hubert Kwatek i Ewelina Cieśla",
+      "status": "propozycja",
+      "opis": "Druga edycja larpa skirmishowego „La Cinquedea”. Więcej szczegółów wkrótce."
     }
   ]
 }
