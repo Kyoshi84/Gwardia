@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://szkarlatnagwardia.pl"
 M_GEN = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"]
 M_SHORT = ["STY","LUT","MAR","KWI","MAJ","CZE","LIP","SIE","WRZ","PAŹ","LIS","GRU"]
-STATUS = {"gwardii":"Wydarzenie Gwardii","jedziemy":"Jedziemy","propozycja":"Propozycja wyjazdu"}
+STATUS = {"gwardii":"Wydarzenie Gwardii","jedziemy":"Jedziemy","propozycja":"Propozycja wyjazdu","polecamy":"Polecamy"}
 e = html.escape
 
 def d(s): return dt.date.fromisoformat(s)

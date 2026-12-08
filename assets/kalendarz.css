@@ -10,6 +10,7 @@
 .lg.st-gwardii::before{background:var(--crimson-bright)}
 .lg.st-jedziemy::before{background:var(--gold)}
 .lg.st-propozycja::before{background:transparent;border:2px dashed var(--parchment-dim)}
+.lg.st-polecamy::before{background:var(--parchment-dim)}
 
 /* Kronika (oś czasu) */
 .timeline{position:relative;padding-left:96px}
@@ -119,3 +120,7 @@
 .ev.wide .ev-card{grid-template-columns:1fr}
 .ev.wide .ev-img{min-height:0}
 .ev.wide .ev-img img{height:auto}
+
+.st-polecamy .ev-seal{border-color:var(--parchment-dim)}
+.st-polecamy .ev-badge{border-color:var(--parchment-dim);color:var(--parchment)}
+.cal-bar.st-polecamy{background:#6b5f52;color:var(--parchment)}

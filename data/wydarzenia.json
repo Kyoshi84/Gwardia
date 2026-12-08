@@ -147,6 +147,27 @@
       "organizator": "Larpy Denatur",
       "status": "propozycja",
       "opis": "Larp w klimacie pogranicza: rok po wybuchu Silberwaldu dwaj legendarni rywale i ich poplecznicy znów gromadzą się pod chorągwiami. Zapisy i szczegóły wkrótce."
+    },
+    {
+      "id": "poza-postacia-wystawa-2026",
+      "nazwa": "Poza postacią – wystawa prac Franciszka Wolfa",
+      "od": "2026-12-17",
+      "do": "2027-01-07",
+      "godzina": "19:00",
+      "miejsce": "MDK Łazienkowska, ul. Łazienkowska 7, Warszawa",
+      "link_fb": "https://www.facebook.com/events/946741655072498/",
+      "grafika": "/assets/img/wydarzenia/poza-postacia-wernisaz-2026.webp",
+      "grafika_alt": "Plakat wystawy Poza postacią: obraz Franciszka Wolfa inspirowany larpami, MDK Łazienkowska",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        675
+      ],
+      "koszt": "wstęp wolny",
+      "organizator": "Zaklęty Dwór, MDK Łazienkowska i Stowarzyszenie Animatsuri",
+      "status": "polecamy",
+      "opis": "Wystawa inspirowana larpami, czyli grami fabularnymi odgrywanymi na żywo. Wernisaż 17 grudnia o 19:00, wystawa czynna do 7 stycznia 2027."
     }
   ]
 }
