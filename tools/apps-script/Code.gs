@@ -7,7 +7,7 @@
  */
 var SHEET_NAME = 'Zgłoszenia';
 var NOTIFY_EMAIL = 'unclekyoshi@gmail.com';      // dokąd wysyłać powiadomienia
-var ALLOWED_CATEGORIES = ['Członek Gwardii', 'Rekrut'];
+var ALLOWED_CATEGORIES = ['Członek Gwardii', 'Rekrut', 'Cywil i wsparcie'];
 var MIN_FILL_SECONDS = 3;                        // formularz wypełniony szybciej = bot
 var MAX_PER_EVENT = 200;
 

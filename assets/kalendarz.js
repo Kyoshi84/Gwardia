@@ -86,8 +86,10 @@
         if(arr.length){
           var ul=el('ul','su-list');
           arr.forEach(function(p){
-            var li=el('li','su-chip'+(p.kategoria==='Rekrut'?' rec':''),p.imie);
+            var cls=p.kategoria==='Rekrut'?' rec':(p.kategoria==='Cywil i wsparcie'?' sup':'');
+            var li=el('li','su-chip'+cls,p.imie);
             if(p.kategoria==='Rekrut') li.appendChild(el('small',null,'rekrut'));
+            if(p.kategoria==='Cywil i wsparcie') li.appendChild(el('small',null,'wsparcie'));
             ul.appendChild(li);
           });
           box.appendChild(ul);
