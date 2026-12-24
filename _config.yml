@@ -1,0 +1,3 @@
+# Dokumentacja wewnętrzna nie jest częścią strony publicznej.
+exclude:
+  - docs
