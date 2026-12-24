@@ -208,6 +208,46 @@
       "organizator": "Cezary Cichoniec, Tomasz Kańka i współorganizatorzy",
       "status": "propozycja",
       "opis": "Dwudniowy larp gamistyczno-symulacjonistyczny o charakterze skirmishowym, inspirowany światem Warhammer Fantasy: intensywna gra terenowa i rywalizacja dwóch stronnictw przez misje bojowe."
+    },
+    {
+      "id": "sabat-wzgorza-kosci-2027",
+      "nazwa": "Sabat: Wzgórza Kości",
+      "od": "2027-06-10",
+      "do": "2027-06-13",
+      "godzina": "16:00",
+      "miejsce": "Pszczyna, Ćwiklice",
+      "link_fb": "https://www.facebook.com/events/1172064881964751/",
+      "grafika": "/assets/img/wydarzenia/sabat-wzgorza-kosci-2027.webp",
+      "grafika_alt": "Plakat larpa Sabat: Wzgórza Kości, 10–13 czerwca: leśna ścieżka z mostkiem i transparent z tytułem",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        795
+      ],
+      "koszt": "200–300 zł, zależnie od terminu wpłaty",
+      "organizator": "Legendy Starego Świata i Maciej Łapiński",
+      "status": "propozycja",
+      "opis": "Larp skirmishowo-przygodowy PvPvE w uniwersum Warhammera Fantasy: dwie wrogie wyprawy badają Kościane Wzgórza w Estalii i tajemnice Sabatu Wiedźm. Do 100 graczy, zgłoszenia grup od końca grudnia, indywidualne w styczniu."
+    },
+    {
+      "id": "larp-fort-2027",
+      "nazwa": "Larp Fort 2027",
+      "od": "2027-07-07",
+      "do": "2027-07-10",
+      "miejsce": "Czyżowice",
+      "link_fb": "https://www.facebook.com/groups/larpfort",
+      "grafika": "/assets/img/wydarzenia/larp-fort-2027.webp",
+      "grafika_alt": "Plakat Fort 2027: latarnia morska na klifie nad nocnym morzem, napis Czyżowice, 7–10 lipca",
+      "grafika_autor": "organizator wydarzenia",
+      "grafika_szeroka": true,
+      "grafika_wymiary": [
+        1200,
+        452
+      ],
+      "organizator": "Larp Fort (FORT – konwent RPG)",
+      "status": "propozycja",
+      "opis": "Fort 2027 w Czyżowicach, 7–10 lipca. Szczegóły (formuła, koszt, zgłoszenia) organizator jeszcze nie opublikował."
     }
   ]
 }
